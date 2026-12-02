@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, forwardRef, inject, input, model, output, viewChildren } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, forwardRef, inject, input, model, output, viewChildren } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '../form-value-control';
 
@@ -18,7 +18,7 @@ let nextOtp = 0;
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => OtpInput), multi: true }],
-  host: { class: 'block', '(focusout)': 'leave($event)' },
+  host: { class: 'block', '[class.ui-otp-input-full]': 'fullWidth()', '(focusout)': 'leave($event)' },
 })
 export class OtpInput extends FormValueControl<string> {
   /** What the code is, read as the group's name: *Verification code*. */
@@ -26,6 +26,8 @@ export class OtpInput extends FormValueControl<string> {
   /** Shows the label above the boxes; when false it is only read by screen readers (the page's title says it). */
   readonly showLabel = input(true);
   readonly length = input(6);
+  /** The boxes share the whole width of a form column, still square, instead of 48 px each. */
+  readonly fullWidth = input(false, { transform: booleanAttribute });
   /** Letters and digits (stored in capitals) instead of digits only. */
   readonly alphanumeric = input(false);
   /** What went wrong, under the boxes: *That code didn’t work. Check the latest message or send a new code.* */

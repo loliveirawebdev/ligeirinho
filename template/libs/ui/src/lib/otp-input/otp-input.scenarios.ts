@@ -8,6 +8,7 @@ interface OtpInputPreviewModel {
   readonly length?: number;
   readonly error?: string;
   readonly disabled?: boolean;
+  readonly fullWidth?: boolean;
 }
 
 @Component({
@@ -20,6 +21,7 @@ interface OtpInputPreviewModel {
         [length]="model().length ?? 6"
         [error]="model().error ?? ''"
         [disabled]="model().disabled ?? false"
+        [fullWidth]="model().fullWidth ?? false"
         [(value)]="value"
       />
     </div>
@@ -52,5 +54,7 @@ export const otpInputScenarios = defineScenarios({
     error: { ...signIn, value: '482913', error: 'That code didn’t work. Check the latest message or send a new code.' },
     /** While the code is being verified. */
     disabled: { ...signIn, value: '482913', disabled: true },
+    /** In a form column: the boxes share its width (`fullWidth`), like the field above them. */
+    fullWidth: { ...signIn, value: '48', fullWidth: true },
   },
 });

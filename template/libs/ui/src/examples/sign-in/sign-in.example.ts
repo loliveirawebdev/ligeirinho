@@ -18,7 +18,6 @@ export interface SignInExampleModel {
     readonly emailSummary: string;
     readonly emailLabel: string;
     readonly continueAction: string;
-    readonly terms: string;
     readonly codeTitle: string;
     /** Says where the code went: *We sent a 6-digit code to ana@northwind.example.* */
     readonly codeSummary: string;
@@ -33,7 +32,9 @@ export interface SignInExampleModel {
 /**
  * Screen pattern: signing in with a one-time code, no password. Step one asks for the email; step two for the
  * 6-digit code sent to it (`ui-otp-input`, which verifies on its own once complete), with a way to resend it or
- * change the email, in a centered card. Copy the composition, not the markup.
+ * change the email. One wide, rounded card on a darker page: the title on the left, the form on the right, the
+ * actions at its end (the main one last); one column when narrow, the whole screen on a phone. Copy the
+ * composition, not the markup.
  */
 @Component({
   selector: 'ui-sign-in-example',

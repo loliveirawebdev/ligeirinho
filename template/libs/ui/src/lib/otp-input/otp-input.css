@@ -20,6 +20,14 @@
   outline: none;
 }
 
+/* Spread over the width, still square: the height follows the width instead of the field's. */
+.ui-otp-input-full .ui-otp-input-box {
+  width: auto;
+  height: auto;
+  flex: 1 1 0;
+  aspect-ratio: 1;
+}
+
 .ui-otp-input-box:hover:not(:disabled, :focus) {
   border-color: var(--mat-sys-on-surface);
 }

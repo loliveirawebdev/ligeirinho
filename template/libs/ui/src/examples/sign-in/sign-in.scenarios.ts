@@ -12,7 +12,6 @@ const email: SignInExampleModel = {
     emailSummary: 'Enter your email and we’ll send you a code to sign in. No password needed.',
     emailLabel: 'Email',
     continueAction: 'Continue',
-    terms: 'By continuing you agree to the Terms of Service and the Privacy Policy.',
     codeTitle: 'Check your email',
     codeSummary: 'We sent a 6-digit code to ana.souza@northwind.example. It expires in 10 minutes.',
     codeLabel: 'Code',

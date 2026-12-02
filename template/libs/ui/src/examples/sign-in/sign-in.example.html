@@ -1,41 +1,68 @@
 @let m = model();
 @let text = m.text;
 
-<!-- grid-cols-1 (minmax(0, 1fr)): the column is the screen's width, not the code boxes' widest. -->
-<main class="grid min-h-dvh grid-cols-1 place-items-center bg-surface-container-low p-4">
-  <mat-card appearance="outlined" class="w-full max-w-sm p-2 @2xl:p-4">
-    <mat-card-content>
-      <p class="text-title-medium">{{ m.productName }}</p>
-      @if (m.step === 'email') {
-        <form class="mt-6 flex flex-col" (submit)="$event.preventDefault()">
-          <h1 class="text-headline-small">{{ text.emailTitle }}</h1>
-          <p class="text-body-medium mt-2 text-on-surface-variant">{{ text.emailSummary }}</p>
-          <mat-form-field appearance="outline" class="mt-6">
-            <mat-label>{{ text.emailLabel }}</mat-label>
-            <input matInput type="email" name="email" autocomplete="email" required [value]="m.email" />
-          </mat-form-field>
-          <button matButton="filled" type="submit" class="mt-2 w-full">{{ text.continueAction }}</button>
-          <p class="text-body-small mt-6 text-on-surface-variant">{{ text.terms }}</p>
-        </form>
-      } @else {
-        <form class="mt-6 flex flex-col" (submit)="$event.preventDefault()">
-          <h1 class="text-headline-small">{{ text.codeTitle }}</h1>
-          <p class="text-body-medium mt-2 text-on-surface-variant">{{ text.codeSummary }}</p>
-          <ui-otp-input
-            class="mt-6"
-            [label]="text.codeLabel"
-            [length]="6"
-            [value]="m.code"
-            [error]="m.codeError"
-            [boxLabel]="text.boxLabel"
-          />
-          <button matButton="filled" type="submit" class="mt-6 w-full">{{ text.verifyAction }}</button>
-          <div class="mt-4 flex flex-wrap justify-between gap-2">
-            <button matButton type="button">{{ text.resendAction }}</button>
-            <button matButton type="button">{{ text.changeEmailAction }}</button>
-          </div>
-        </form>
-      }
+<!--
+  One wide card on a darker page: the title on the left, the form on the right, the actions at the end under it.
+  Narrower than @3xl it is one column; on a phone (under @2xl) the card is the whole screen, from the top, with no edge.
+  grid-cols-1 (minmax(0, 1fr)): the column is the screen's width, not the code boxes' widest.
+-->
+<main
+  class="grid min-h-dvh grid-cols-1 items-start justify-items-center bg-surface-container-lowest @2xl:items-center @2xl:bg-surface-container @2xl:p-6"
+>
+  <!-- A roomier page than the compact app: 56 px fields (and code boxes, which follow the field height). -->
+  <mat-card
+    appearance="outlined"
+    class="w-full max-w-5xl [--mat-form-field-container-height:56px] [--mat-form-field-container-vertical-padding:18px] [--mat-card-outlined-container-color:var(--mat-sys-surface-container-lowest)] [--mat-card-outlined-container-shape:var(--mat-sys-corner-extra-large)] [--mat-card-outlined-outline-width:0px]"
+  >
+    <mat-card-content class="px-6! pt-8! pb-6! @2xl:px-10! @2xl:pt-10! @2xl:pb-8!">
+      <div class="grid grid-cols-1 gap-x-12 gap-y-8 @3xl:grid-cols-2">
+        <div>
+          <p class="text-title-large">{{ m.productName }}</p>
+          <h1 class="text-display-small mt-8">{{ m.step === 'email' ? text.emailTitle : text.codeTitle }}</h1>
+          <p class="text-body-large mt-4 text-on-surface-variant">
+            {{ m.step === 'email' ? text.emailSummary : text.codeSummary }}
+          </p>
+        </div>
+
+        @if (m.step === 'email') {
+          <form class="flex flex-col @3xl:pt-16" (submit)="$event.preventDefault()">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ text.emailLabel }}</mat-label>
+              <input matInput type="email" name="email" autocomplete="email" required [value]="m.email" />
+            </mat-form-field>
+            <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
+              <button matButton="filled" type="submit" class="[--mat-button-filled-container-height:40px]">
+                {{ text.continueAction }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <form class="flex flex-col @3xl:pt-16" (submit)="$event.preventDefault()">
+            <ui-otp-input
+              fullWidth
+              [label]="text.codeLabel"
+              [length]="6"
+              [value]="m.code"
+              [error]="m.codeError"
+              [boxLabel]="text.boxLabel"
+            />
+            <!-- Where three don't fit in a row (a phone), the main one keeps its neighbour and both go to the next line. -->
+            <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
+              <button matButton type="button" class="[--mat-button-text-container-height:40px]">
+                {{ text.resendAction }}
+              </button>
+              <div class="flex items-center gap-2">
+                <button matButton type="button" class="[--mat-button-text-container-height:40px]">
+                  {{ text.changeEmailAction }}
+                </button>
+                <button matButton="filled" type="submit" class="[--mat-button-filled-container-height:40px]">
+                  {{ text.verifyAction }}
+                </button>
+              </div>
+            </div>
+          </form>
+        }
+      </div>
     </mat-card-content>
   </mat-card>
 </main>

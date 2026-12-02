@@ -50,6 +50,14 @@ describe('otp input', () => {
     expect(await otp.getValue()).toBe('48');
   });
 
+  it('shares the whole width between the boxes only when asked', async () => {
+    const { container, fixture } = await render(OtpInput, { inputs: { label: 'Verification code' } });
+    expect(container.classList.contains('ui-otp-input-full')).toBe(false);
+    fixture.componentRef.setInput('fullWidth', true);
+    fixture.detectChanges();
+    expect(container.classList.contains('ui-otp-input-full')).toBe(true);
+  });
+
   it('works with a form control, written, typed and disabled', async () => {
     const { fixture } = await render(FormHost);
     const otp = await TestbedHarnessEnvironment.harnessForFixture(fixture, OtpInputHarness);
