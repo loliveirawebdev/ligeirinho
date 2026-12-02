@@ -17,7 +17,7 @@ interface ChartPreviewModel {
   imports: [Chart],
   template: `
     @let m = model();
-    <div class="mx-auto max-w-4xl p-4 sm:p-8">
+    <div class="mx-auto max-w-4xl p-4 @2xl:p-8">
       @if (m.beside; as beside) {
         <div class="flex max-w-xs items-end gap-4">
           <div class="min-w-0">

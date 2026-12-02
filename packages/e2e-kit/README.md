@@ -53,6 +53,27 @@ and theme, default 4; 1 gives one test named `responsive 390px light`), `accessi
 at every width), `entries` (only these entry ids) and `test` (your own extended Playwright `test`, for fixtures or
 auth).
 
+**Mobile only:** `locked: { widths: [1280], maxWidth: 480 }` also checks every scenario at those wide screens
+(`responsive 1280px-locked light`), where the element marked `data-ligeirinho-shell` (`APP_SHELL_SELECTOR`) must be
+at most `maxWidth` wide and centred, besides the checks above. `readLayoutConfig()` reads `layout.target` and
+`preview.widths` from the nearest `.ligeirinho.yml` and gives both (`mobile`: 360, 390, 430 and that lock;
+`responsive`: 390, 768, 1280), throwing `InvalidLayoutConfig` for an unknown target or a mobile width over 480:
+
+```ts
+const layout = readLayoutConfig();
+responsiveChecks({
+  previewPath: '/__preview',
+  widths: layout.widths,
+  ...(layout.locked === undefined ? {} : { locked: layout.locked }),
+  themes: ['light', 'dark'],
+});
+```
+
+At a locked width each scenario is also reopened on a phone exactly `maxWidth` wide, and the column must be laid out
+the same (the same elements shown, the same layout boxes, transforms ignored): a viewport media query or a
+`BreakpointObserver` inside it fails with the elements that differ. `checkPhoneColumn(page, maxWidth)` and
+`checkColumnMatchesPhone(page, { url, maxWidth, waitUntilReady })` are the checks on their own.
+
 **Only what changed:** the `LIGEIRINHO_PREVIEW_ENTRIES` environment variable (entry ids, comma separated) wins over
 `entries`, so a gate can check only the screens a change touched without editing the spec; set but empty, nothing is
 checked. `ligeirinho-preview-registry --entries-in <dir>…` (from `@ligeirinho/previewer`) prints the ids for a set of

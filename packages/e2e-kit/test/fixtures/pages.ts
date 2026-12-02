@@ -120,3 +120,45 @@ export const iconDrawnPage = page(
    <mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 12h16" /></svg></mat-icon>`,
   iconBox,
 );
+
+export const phoneColumnPage = page(
+  'Phone column',
+  '<button type="button">Continue</button>',
+  'main { box-sizing: border-box; max-width: 480px; margin-inline: auto; }',
+).replace('<main>', '<main data-ligeirinho-shell>');
+
+export const stretchedShellPage = page('Stretched shell', '<button type="button">Continue</button>').replace(
+  '<main>',
+  '<main data-ligeirinho-shell>',
+);
+
+export const offCentreShellPage = page(
+  'Off-centre shell',
+  '<button type="button">Continue</button>',
+  'main { box-sizing: border-box; max-width: 480px; }',
+).replace('<main>', '<main data-ligeirinho-shell>');
+
+const columnStyle = 'main { box-sizing: border-box; max-width: 480px; margin-inline: auto; container-type: inline-size; }';
+
+/** A side list shown on wide screens by a viewport query: inside a locked column it appears though the column is a phone. */
+export const viewportQueryInColumnPage = page(
+  'Viewport query',
+  '<nav class="side"><a href="/a">Members</a></nav><button type="button">Continue</button>',
+  `${columnStyle} .side { display: none; } .side a { display: inline-block; min-width: 44px; min-height: 44px; }
+   @media (min-width: 640px) { .side { display: block; } }`,
+).replace('<main>', '<main data-ligeirinho-shell>');
+
+/** The same, through a container query: the column is phone-wide, so it stays hidden. */
+export const containerQueryInColumnPage = page(
+  'Container query',
+  '<nav class="side"><a href="/a">Members</a></nav><button type="button">Continue</button>',
+  `${columnStyle} .side { display: none; } .side a { display: inline-block; min-width: 44px; min-height: 44px; }
+   @container (min-width: 640px) { .side { display: block; } }`,
+).replace('<main>', '<main data-ligeirinho-shell>');
+
+/** A button that grows on wide screens by a viewport query: the same elements, laid out differently. */
+export const viewportSizedButtonPage = page(
+  'Viewport sized',
+  '<button type="button" class="grow">Continue</button>',
+  `${columnStyle} @media (min-width: 640px) { .grow { min-height: 64px; } }`,
+).replace('<main>', '<main data-ligeirinho-shell>');

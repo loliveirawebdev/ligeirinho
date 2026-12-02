@@ -203,7 +203,7 @@ Tailwind: if an app needs something the look doesn't give, it is a template chan
 ## The review
 
 Before showing a screen to the user (the `preview` stage), **look at screenshots of every scenario** at 390, 768 and
-1280, light and dark (the responsive e2e saves them in `apps/e2e/test-results/screens/<entry>/`, or take them in a
+1280 (a mobile-only app: 360, 390, 430 and the locked column at 1280), light and dark (the responsive e2e saves them in `apps/e2e/test-results/screens/<entry>/`, or take them in a
 browser you drive), the way the most exacting designer you know would: the one who screenshots the single wrong thing and sends
 it back with "what is this?". If you can picture that screenshot (a badge off its avatar, text touching a card edge,
 two icons of different weights, a gray hover on a blue button), that is the next fix.

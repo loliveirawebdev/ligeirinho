@@ -28,7 +28,7 @@ interface PanelPreviewModel {
   imports: [DetailList, MatButtonModule, MatIconModule, Panel, Statistic],
   template: `
     @let m = model();
-    <div class="mx-auto max-w-5xl p-4 sm:p-8">
+    <div class="mx-auto max-w-5xl p-4 @2xl:p-8">
       @if (m.statistics; as statistics) {
         <ui-panel [title]="m.title" [subtitle]="m.subtitle ?? ''" split="row">
           @if (m.moreLabel) {

@@ -18,7 +18,7 @@ interface NumberInputPreviewModel {
   selector: 'ui-number-input-preview',
   imports: [NumberInput],
   template: `
-    <div class="mx-auto max-w-xs p-4 sm:p-8">
+    <div class="mx-auto max-w-xs p-4 @2xl:p-8">
       <ui-number-input
         [label]="model().label"
         [decreaseLabel]="model().decreaseLabel"

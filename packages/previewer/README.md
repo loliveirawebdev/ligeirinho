@@ -50,6 +50,8 @@ export const routes: Routes = [
 ];
 ```
 
+`previewRoutes(registry, { layout: 'mobile' })` shows only phones (`MOBILE_PREVIEW_VIEWPORTS`, and the phone widths
+plus the 480 px column on the ruler), for a project with `layout.target: mobile`.
 `previewRoutes(registry, { viewports, breakpoints, themes })` replaces the device presets
 (`[{ label, width, height }]`, defaults in `DEFAULT_PREVIEW_VIEWPORTS`), the ruler's breakpoints
 (`[{ label, width }]`, Tailwind's by default) and the themes. `widths: [390, 768]` still works and adds "390 px"

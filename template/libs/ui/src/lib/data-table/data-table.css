@@ -30,13 +30,14 @@ ui-data-table {
   margin-inline: calc(-1 * var(--ui-page-inset));
 }
 
-@media (min-width: 640px) {
+/* The page inset follows the space the table is in, like the page padding (@2xl, @5xl). */
+@container (min-width: 672px) {
   .ui-data-bleed {
     --ui-page-inset: 24px;
   }
 }
 
-@media (min-width: 1024px) {
+@container (min-width: 1024px) {
   .ui-data-bleed {
     --ui-page-inset: 32px;
   }

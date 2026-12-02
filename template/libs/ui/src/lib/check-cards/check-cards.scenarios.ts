@@ -13,7 +13,7 @@ interface CheckCardsPreviewModel {
   selector: 'ui-check-cards-preview',
   imports: [CheckCards],
   template: `
-    <div class="mx-auto max-w-4xl p-4 sm:p-8">
+    <div class="mx-auto max-w-4xl p-4 @2xl:p-8">
       <ui-check-cards
         [label]="model().label"
         [options]="model().options"

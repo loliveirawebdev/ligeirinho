@@ -15,7 +15,7 @@ interface MentionInputPreviewModel {
   selector: 'ui-mention-input-preview',
   imports: [MentionInput],
   template: `
-    <div class="max-w-xl p-4 sm:p-8">
+    <div class="max-w-xl p-4 @2xl:p-8">
       <ui-mention-input
         [label]="model().label"
         [suggestionsLabel]="model().suggestionsLabel"

@@ -15,7 +15,7 @@ interface StatisticPreviewModel {
   selector: 'ui-statistic-preview',
   imports: [Statistic],
   template: `
-    <div class="grid grid-cols-2 gap-6 p-4 sm:p-8 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-6 p-4 @2xl:p-8 @3xl:grid-cols-4">
       @for (statistic of model().statistics; track statistic.label) {
         <ui-statistic
           [label]="statistic.label"

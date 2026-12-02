@@ -1,22 +1,15 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
+import type { ValueProvider } from '@angular/core';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { provideRouter } from '@angular/router';
 import { render } from '@testing-library/angular';
 import { of } from 'rxjs';
 import { AppShell, type ShellNavSection } from './app-shell';
 import { AppShellHarness } from './app-shell.harness';
+import { ELEMENT_WIDTH } from '../space-width';
 
-/** A screen as wide as `width`: the shell's media queries answer from it. */
-function screenOf(width: number): { provide: typeof BreakpointObserver; useValue: Pick<BreakpointObserver, 'observe'> } {
-  return {
-    provide: BreakpointObserver,
-    useValue: {
-      observe: (query: string | readonly string[]) => {
-        const minimum = Number(/min-width: (\d+)px/.exec(String(query))?.[1] ?? 0);
-        return of({ matches: width >= minimum, breakpoints: {} });
-      },
-    },
-  };
+/** A shell `width` px wide: it lays itself out from its own width. */
+function screenOf(width: number): ValueProvider {
+  return { provide: ELEMENT_WIDTH, useValue: () => of(width) };
 }
 
 const base = { productName: 'Northwind', navigationLabel: 'Main', menuLabel: 'Open navigation' };

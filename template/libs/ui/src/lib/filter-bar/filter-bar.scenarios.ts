@@ -17,7 +17,7 @@ interface FilterBarPreviewModel {
   selector: 'ui-filter-bar-preview',
   imports: [FilterBar],
   template: `
-    <div class="mx-auto max-w-5xl p-4 sm:p-8">
+    <div class="mx-auto max-w-5xl p-4 @2xl:p-8">
       <ui-filter-bar
         [searchLabel]="model().searchLabel"
         [query]="model().query"

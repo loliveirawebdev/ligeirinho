@@ -10,7 +10,7 @@ interface KbdPreviewModel {
   selector: 'ui-kbd-preview',
   imports: [Kbd],
   template: `
-    <dl class="grid max-w-sm grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 p-4 sm:p-8">
+    <dl class="grid max-w-sm grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 p-4 @2xl:p-8">
       @for (shortcut of model().shortcuts; track shortcut.action) {
         <dt class="text-body-medium">{{ shortcut.action }}</dt>
         <dd><ui-kbd [keys]="shortcut.keys" /></dd>

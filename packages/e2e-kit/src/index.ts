@@ -37,3 +37,28 @@ export {
   findIconsShownAsText,
   type IconShownAsText,
 } from './checks/icons-rendered.js';
+export {
+  InvalidLayoutConfig,
+  MOBILE_LOCKED_LAYOUT,
+  MOBILE_WIDTHS,
+  RESPONSIVE_WIDTHS,
+  readLayoutConfig,
+  type LayoutConfig,
+  type LayoutTarget,
+  type LockedLayout,
+} from './layout-config.js';
+export {
+  APP_SHELL_SELECTOR,
+  checkPhoneColumn,
+  findPhoneColumnProblem,
+  type PhoneColumnProblem,
+} from './checks/phone-column.js';
+export {
+  checkColumnMatchesPhone,
+  findColumnLayoutChanges,
+  readColumnLayout,
+  type ColumnBox,
+  type ColumnComparison,
+  type ColumnLayout,
+  type ColumnLayoutChange,
+} from './checks/column-layout.js';

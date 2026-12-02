@@ -1,10 +1,10 @@
 @let m = model();
-<main class="flex w-full flex-col gap-10 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+<main class="flex w-full flex-col gap-10 px-4 pt-6 pb-16 @2xl:px-6 @5xl:px-8">
   <h1 class="text-headline-medium">{{ m.title }}</h1>
 
   <section class="flex flex-col gap-4" aria-labelledby="forms-text">
     <h2 id="forms-text" class="text-title-medium">{{ m.sections.text }}</h2>
-    <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2 @7xl:grid-cols-3">
       <div class="flex flex-col gap-2">
         <ui-example-note [note]="m.notes.field" />
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -96,7 +96,7 @@
 
   <section class="flex flex-col gap-4" aria-labelledby="forms-choice">
     <h2 id="forms-choice" class="text-title-medium">{{ m.sections.choice }}</h2>
-    <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2 @7xl:grid-cols-3">
       <div class="flex flex-col gap-2">
         <ui-example-note [note]="m.notes.select" />
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -152,7 +152,7 @@
 
   <section class="flex flex-col gap-4" aria-labelledby="forms-on-off">
     <h2 id="forms-on-off" class="text-title-medium">{{ m.sections.onOff }}</h2>
-    <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2 @7xl:grid-cols-3">
       <div class="flex flex-col gap-2">
         <ui-example-note [note]="m.notes.checkbox" />
         <div class="flex flex-col">
@@ -175,7 +175,7 @@
 
   <section class="flex flex-col gap-4" aria-labelledby="forms-range">
     <h2 id="forms-range" class="text-title-medium">{{ m.sections.range }}</h2>
-    <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2 @7xl:grid-cols-3">
       <div class="flex flex-col gap-2">
         <ui-example-note [note]="m.notes.slider" />
         <mat-slider min="1" max="50" discrete>

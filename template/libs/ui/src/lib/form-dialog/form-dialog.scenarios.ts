@@ -100,7 +100,7 @@ class FormDialogPreviewContent {
   selector: 'ui-form-dialog-preview',
   imports: [MatButtonModule],
   template: `
-    <div class="p-4 sm:p-8">
+    <div class="p-4 @2xl:p-8">
       <button matButton="outlined" type="button" (click)="open()">{{ model().open }}</button>
     </div>
   `,

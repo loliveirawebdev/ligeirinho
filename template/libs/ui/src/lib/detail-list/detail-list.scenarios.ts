@@ -5,7 +5,7 @@ import { DetailList, type DetailItem } from './detail-list';
 @Component({
   selector: 'ui-detail-list-preview',
   imports: [DetailList],
-  template: `<div class="mx-auto max-w-3xl p-4 sm:p-8"><ui-detail-list [items]="model().items" [truncate]="model().truncate ?? false" /></div>`,
+  template: `<div class="mx-auto max-w-3xl p-4 @2xl:p-8"><ui-detail-list [items]="model().items" [truncate]="model().truncate ?? false" /></div>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class DetailListPreview {

@@ -11,7 +11,7 @@ interface BreadcrumbPreviewModel {
   selector: 'ui-breadcrumb-preview',
   imports: [Breadcrumb],
   template: `
-    <div class="p-4 sm:p-8">
+    <div class="p-4 @2xl:p-8">
       <ui-breadcrumb [label]="model().label" [items]="model().items" />
     </div>
   `,

@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Starts a new project from ligeirinho's template.
-# usage: scripts/init.sh <target-dir> [--name <project-name>] [--local]
+# usage: scripts/init.sh <target-dir> [--name <project-name>] [--layout responsive|mobile] [--local]
+#
+# --layout mobile makes a phones-only app: screens built and checked at phone widths only, the app locked to a
+# phone-wide column on wider screens (rules/responsive.md "Mobile only"). Default: responsive.
 #
 # The template installs ligeirinho's packages from this repository's GitHub Releases. --local instead packs
 # them from this checkout into <target-dir>/vendor/ligeirinho/ (committed with the project), to try package
@@ -10,16 +13,23 @@ set -euo pipefail
 target_dir=""
 project_name=""
 use_local_packages=false
+layout_target="responsive"
 while [ $# -gt 0 ]; do
   case "$1" in
     --name) project_name="${2:?--name needs a value}"; shift 2 ;;
+    --layout) layout_target="${2:?--layout needs a value}"; shift 2 ;;
     --local) use_local_packages=true; shift ;;
-    -h|--help) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "init: unknown option $1" >&2; exit 2 ;;
     *) target_dir="$1"; shift ;;
   esac
 done
-[ -n "$target_dir" ] || { echo "usage: scripts/init.sh <target-dir> [--name <project-name>] [--local]" >&2; exit 2; }
+usage="usage: scripts/init.sh <target-dir> [--name <project-name>] [--layout responsive|mobile] [--local]"
+[ -n "$target_dir" ] || { echo "$usage" >&2; exit 2; }
+case "$layout_target" in
+  responsive|mobile) ;;
+  *) echo "init: --layout must be responsive or mobile (got '$layout_target')" >&2; exit 2 ;;
+esac
 if [ -e "$target_dir" ] && [ -n "$(ls -A "$target_dir" 2>/dev/null)" ]; then
   echo "init: $target_dir exists and is not empty" >&2
   exit 2
@@ -41,6 +51,13 @@ cp -R "$ligeirinho_root/template/." "$target_dir/"
 sed -i.bak "s/\"name\": \"app\"/\"name\": \"$project_name\"/" "$target_dir/package.json" "$target_dir/bruno/bruno.json"
 sed -i.bak "1s/^# app$/# $project_name/" "$target_dir/AGENTS.md"
 sed -i.bak "s/:-app-nx-cache}/:-$project_name-nx-cache}/" "$target_dir/compose.yaml"
+
+if [ "$layout_target" = mobile ]; then
+  echo "Making it mobile only: phone widths, locked to a phone column"
+  sed -i.bak -E 's/^(  target: )responsive/\1mobile    /; s/^(  widths: )390,768,1280/\1360,390,430 /' "$target_dir/.ligeirinho.yml"
+  sed -i.bak "s/= 'responsive';/= 'mobile';/" "$target_dir/apps/web/src/app/layout-target.ts"
+  rm -f "$target_dir/apps/web/src/app/layout-target.ts.bak"
+fi
 
 if [ "$use_local_packages" = true ]; then
   echo "Packing ligeirinho's packages into vendor/ligeirinho"

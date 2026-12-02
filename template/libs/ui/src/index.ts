@@ -39,3 +39,5 @@ export * from './lib/tag/tag';
 export * from './lib/timeline/timeline';
 export * from './lib/transfer/transfer';
 export * from './lib/tree-select/tree-select';
+// Not a component: how the catalog measures the space it has, for views and their tests (README "Adapt to the space").
+export { ELEMENT_WIDTH, appIsAtLeast, hostIsAtLeast, observeElementWidth, type ElementWidthSource } from './lib/space-width';

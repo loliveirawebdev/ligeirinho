@@ -10,7 +10,8 @@ description: Sets up a repository to use ligeirinho - starts a new project from 
 1. Read the Makefile, `package.json` and the agent instructions files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) to
    find the test, gate and preview commands.
 2. Create `.ligeirinho.yml` (format in the plugin's `docs/config.md`) with `adoption.enabled: true` and the
-   commands you found. Confirm the commands with the user.
+   commands you found. Confirm the commands with the user, and ask whether the app is responsive or phones only
+   (`layout.target`, rules/responsive.md).
 3. Enable the plugin for each agent the team uses (see the plugin's `docs/agents.md`), preserving whatever is
    already in each file:
    - **Claude Code**: `.claude/settings.json` with `extraKnownMarketplaces` and `enabledPlugins`.
@@ -33,8 +34,9 @@ description: Sets up a repository to use ligeirinho - starts a new project from 
 
 ## New project
 
-1. Ask for the folder and the project name (kebab-case) if the user didn't say.
-2. Run `scripts/init.sh <folder> --name <name>` from the ligeirinho plugin's root. If that copy has no `template/`
+1. Ask for the folder and the project name (kebab-case) if the user didn't say, and whether the app is for every
+   screen size or **phones only** (suggest responsive unless they said mobile, app-like, or "só celular").
+2. Run `scripts/init.sh <folder> --name <name>` (add `--layout mobile` for phones only) from the ligeirinho plugin's root. If that copy has no `template/`
    (some agents install only part of the plugin), clone the repository first and run it from there:
    `git clone --depth 1 https://github.com/loliveirawebdev/ligeirinho <temp-dir>`. It copies `template/` and makes
    the first commit (the packages install from ligeirinho's GitHub Releases); `.ligeirinho.yml`, `AGENTS.md`, the

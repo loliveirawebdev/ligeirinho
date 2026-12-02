@@ -77,7 +77,8 @@
 }
 
 /* On phones there is no room to size: side by side panes stack, the divider a plain line. */
-@media (max-width: 767px) {
+/* The space it is in, not the screen: a mobile-only app stacks on a desktop too. */
+@container (max-width: 767px) {
   .ui-splitter[data-direction='row'] {
     flex-direction: column;
   }

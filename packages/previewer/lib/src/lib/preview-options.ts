@@ -16,10 +16,18 @@ export interface PreviewBreakpoint {
   readonly width: number;
 }
 
+/** `responsive`: phones, tablets and desktops. `mobile`: phones only (`layout.target: mobile` in `.ligeirinho.yml`). */
+export type PreviewLayout = 'responsive' | 'mobile';
+
 export interface PreviewOptions {
-  /** Device presets of the workbench. Default: phones, tablets and desktops (see `DEFAULT_PREVIEW_VIEWPORTS`). */
+  /** Picks the default presets and ruler: `mobile` shows only phones. Default: responsive. */
+  readonly layout?: PreviewLayout;
+  /**
+   * Device presets of the workbench. Default: phones, tablets and desktops (`DEFAULT_PREVIEW_VIEWPORTS`), or only
+   * phones for the `mobile` layout (`MOBILE_PREVIEW_VIEWPORTS`).
+   */
   readonly viewports?: readonly PreviewViewport[];
-  /** Breakpoints marked on the ruler. Default: Tailwind's sm, md, lg, xl, 2xl. */
+  /** Breakpoints marked on the ruler. Default: Tailwind's sm, md, lg, xl, 2xl; the phone widths for `mobile`. */
   readonly breakpoints?: readonly PreviewBreakpoint[];
   /** Themes the workbench can switch between. Default: light, dark. */
   readonly themes?: readonly PreviewTheme[];
@@ -52,6 +60,24 @@ export const DEFAULT_PREVIEW_BREAKPOINTS: readonly PreviewBreakpoint[] = [
   { label: '2xl', width: 1536 },
 ];
 
+/** Phones only, portrait first, then one landscape: what a mobile-only app is built for. */
+export const MOBILE_PREVIEW_VIEWPORTS: readonly PreviewViewport[] = [
+  { label: 'Small Android', width: 360, height: 780 },
+  { label: 'iPhone SE', width: 375, height: 667 },
+  { label: 'iPhone 15', width: 390, height: 844 },
+  { label: 'Pixel 8', width: 412, height: 915 },
+  { label: 'iPhone 15 Pro Max', width: 430, height: 932 },
+  { label: 'iPhone 15 landscape', width: 844, height: 390 },
+];
+
+/** The phone widths the gate checks a mobile-only app at, and the column it is locked to on wider screens. */
+export const MOBILE_PREVIEW_BREAKPOINTS: readonly PreviewBreakpoint[] = [
+  { label: '360', width: 360 },
+  { label: '390', width: 390 },
+  { label: '430', width: 430 },
+  { label: 'column', width: 480 },
+];
+
 export const DEFAULT_PREVIEW_THEMES: readonly PreviewTheme[] = ['light', 'dark'];
 
 /** Height given to the `widths` presets. */
@@ -69,10 +95,11 @@ export function toPreviewConfig(registry: ScenarioRegistry, options: PreviewOpti
     width,
     height: WIDTH_PRESET_HEIGHT,
   }));
+  const mobile = options.layout === 'mobile';
   return {
     registry,
-    viewports: [...(options.viewports ?? DEFAULT_PREVIEW_VIEWPORTS), ...widthPresets],
-    breakpoints: options.breakpoints ?? DEFAULT_PREVIEW_BREAKPOINTS,
+    viewports: [...(options.viewports ?? (mobile ? MOBILE_PREVIEW_VIEWPORTS : DEFAULT_PREVIEW_VIEWPORTS)), ...widthPresets],
+    breakpoints: options.breakpoints ?? (mobile ? MOBILE_PREVIEW_BREAKPOINTS : DEFAULT_PREVIEW_BREAKPOINTS),
     themes: options.themes ?? DEFAULT_PREVIEW_THEMES,
   };
 }

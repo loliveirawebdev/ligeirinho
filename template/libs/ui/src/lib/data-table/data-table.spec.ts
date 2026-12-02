@@ -1,14 +1,15 @@
-import { BreakpointObserver, type BreakpointState } from '@angular/cdk/layout';
+import type { ValueProvider } from '@angular/core';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { render } from '@testing-library/angular';
 import { of } from 'rxjs';
 import { MANY_MEMBER_ROWS, MEMBER_COLUMNS, SAMPLE_MEMBER_ROWS } from '../../examples/members/sample-members';
 import { DataTable } from './data-table';
 import { DataTableHarness } from './data-table.harness';
+import { ELEMENT_WIDTH } from '../space-width';
 
-function screenWidth(matches: boolean): { provide: typeof BreakpointObserver; useValue: Pick<BreakpointObserver, 'observe'> } {
-  const state: BreakpointState = { matches, breakpoints: {} };
-  return { provide: BreakpointObserver, useValue: { observe: () => of(state) } };
+/** A table with room for its columns (`wide`) or not: it lays itself out from its own width. */
+function screenWidth(wide: boolean): ValueProvider {
+  return { provide: ELEMENT_WIDTH, useValue: () => of(wide ? 1024 : 390) };
 }
 
 const inputs = { label: 'Members', columns: MEMBER_COLUMNS, rows: SAMPLE_MEMBER_ROWS.slice(0, 2) };

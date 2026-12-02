@@ -132,6 +132,29 @@
   video {
     max-width: 100%;
   }
+  /*
+   * The shell (app.ts, rules/responsive.md "Mobile only"). A mobile-only app (LAYOUT_TARGET = 'mobile') stays a
+   * phone-wide column, centred, on wider screens; the responsive e2e checks it at 1280. Inside it, bars stick to
+   * the column with position: sticky (position: fixed would span the whole screen), and components adapt to it
+   * with container queries (@sm:), never viewport ones (sm:), which would fire on the wide screen.
+   */
+  :root {
+    --app-phone-column: 30rem;
+  }
+  /* The app is the outermost container: screens and components adapt to it (@2xl:), not to the screen. */
+  app-root {
+    display: block;
+    container-type: inline-size;
+  }
+  app-root[data-layout='mobile'] {
+    min-block-size: 100dvh;
+    max-inline-size: var(--app-phone-column);
+    margin-inline: auto;
+    background: var(--mat-sys-surface);
+  }
+  body:has(> app-root[data-layout='mobile']) {
+    background: var(--mat-sys-surface-container);
+  }
   h1,
   h2,
   h3 {

@@ -19,7 +19,7 @@ const PHOTO =
   selector: 'ui-avatar-preview',
   imports: [Avatar, AvatarGroup],
   template: `
-    <div class="flex flex-col gap-6 p-4 sm:p-8">
+    <div class="flex flex-col gap-6 p-4 @2xl:p-8">
       @for (size of model().sizes; track size) {
         <div class="flex items-center gap-3">
           @for (person of model().people; track person.name) {

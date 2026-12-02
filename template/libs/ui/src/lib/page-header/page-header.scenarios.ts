@@ -16,7 +16,7 @@ interface PageHeaderPreviewModel {
   selector: 'ui-page-header-preview',
   imports: [MatButtonModule, MatIconModule, PageHeader],
   template: `
-    <div class="mx-auto max-w-5xl p-4 sm:p-8">
+    <div class="mx-auto max-w-5xl p-4 @2xl:p-8">
       <ui-page-header [title]="model().title" [supportingText]="model().supportingText" [backLink]="model().backLink">
         @if (model().secondaryAction) {
           <button uiPageActions matButton="outlined" type="button">{{ model().secondaryAction }}</button>

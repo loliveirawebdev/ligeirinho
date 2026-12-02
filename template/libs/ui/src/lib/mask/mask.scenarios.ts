@@ -23,7 +23,7 @@ interface MaskPreviewModel {
   selector: 'ui-mask-preview',
   imports: [FormsModule, Mask, MatFormFieldModule, MatInputModule],
   template: `
-    <form class="grid max-w-2xl gap-x-4 gap-y-4 p-4 sm:grid-cols-2 sm:p-8">
+    <form class="grid max-w-2xl gap-x-4 gap-y-4 p-4 @2xl:grid-cols-2 @2xl:p-8">
       @for (field of model().fields; track field.label; let i = $index) {
         <mat-form-field appearance="outline">
           <mat-label>{{ field.label }}</mat-label>

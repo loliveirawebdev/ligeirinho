@@ -14,7 +14,7 @@ interface OtpInputPreviewModel {
   selector: 'ui-otp-input-preview',
   imports: [OtpInput],
   template: `
-    <div class="mx-auto max-w-md p-4 sm:p-8">
+    <div class="mx-auto max-w-md p-4 @2xl:p-8">
       <ui-otp-input
         [label]="model().label"
         [length]="model().length ?? 6"

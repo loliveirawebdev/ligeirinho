@@ -1,10 +1,10 @@
 @let m = model();
-<main class="flex w-full flex-col gap-10 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+<main class="flex w-full flex-col gap-10 px-4 pt-6 pb-16 @2xl:px-6 @5xl:px-8">
   <h1 class="text-headline-medium">{{ m.title }}</h1>
 
   <section class="flex flex-col gap-4" aria-labelledby="containers-cards">
     <h2 id="containers-cards" class="text-title-medium">{{ m.sections.cards }}</h2>
-    <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2 @7xl:grid-cols-3">
       @for (card of m.notes.cards; track card.appearance) {
         <div class="flex flex-col gap-3">
           <ui-example-note [note]="card" />
@@ -44,7 +44,7 @@
 
   <section class="flex flex-col gap-4" aria-labelledby="containers-lists">
     <h2 id="containers-lists" class="text-title-medium">{{ m.sections.lists }}</h2>
-    <div class="grid gap-x-8 gap-y-6 md:grid-cols-2">
+    <div class="grid gap-x-8 gap-y-6 @3xl:grid-cols-2">
       <div class="flex flex-col gap-2">
         <ui-example-note [note]="m.notes.list" />
         <mat-list class="-mx-4">

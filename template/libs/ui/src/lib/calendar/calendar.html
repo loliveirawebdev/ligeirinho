@@ -13,8 +13,8 @@
   <div class="ui-calendar-row" role="row">
     @for (weekday of weekdays(); track $index) {
       <div class="ui-calendar-weekday text-label-medium" role="columnheader" [attr.aria-label]="weekday.long">
-        <span class="hidden sm:inline" aria-hidden="true">{{ weekday.short }}</span>
-        <span class="sm:hidden" aria-hidden="true">{{ weekday.narrow }}</span>
+        <span class="hidden @2xl:inline" aria-hidden="true">{{ weekday.short }}</span>
+        <span class="@2xl:hidden" aria-hidden="true">{{ weekday.narrow }}</span>
       </div>
     }
   </div>
@@ -42,7 +42,7 @@
                 <span class="ui-calendar-dot" [attr.data-tone]="event.tone ?? 'neutral'"></span>
               }
             </span>
-            <span class="hidden min-w-0 flex-col gap-0.5 sm:flex">
+            <span class="hidden min-w-0 flex-col gap-0.5 @2xl:flex">
               @for (event of day.events.slice(0, maxEvents()); track event.id) {
                 <!-- Compact (24 px): 40 px chips would swell the month grid; the day itself is the full-size target. -->
                 <button
@@ -68,7 +68,7 @@
   }
 </div>
 
-<div class="ui-calendar-agenda mt-4 sm:hidden">
+<div class="ui-calendar-agenda mt-4 @2xl:hidden">
   @if (activeEvents().length > 0) {
     <ul class="flex flex-col gap-1">
       @for (event of activeEvents(); track event.id) {

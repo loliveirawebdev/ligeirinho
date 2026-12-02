@@ -1,4 +1,3 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
   afterNextRender,
@@ -15,15 +14,14 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { map } from 'rxjs';
 import { formatText } from '../copy/copy';
 import { FormValueControl } from '../form-value-control';
 import { DROPDOWN_POSITIONS, opensPanel } from '../dropdown-panel';
+import { appIsAtLeast } from '../space-width';
 
 /** One level of the hierarchy: a branch (with `children`) or a leaf the user can pick. */
 export interface CascaderOption {
@@ -39,6 +37,9 @@ interface ActiveOption {
 }
 
 let nextCascader = 0;
+
+/** Under this width (the app's, in px) the panel shows one column at a time. */
+const PHONE_MAX_WIDTH = 600;
 
 /** The options along a path of values, as far as it matches the tree. */
 function optionsAlong(options: readonly CascaderOption[], path: readonly string[]): CascaderOption[] {
@@ -97,12 +98,9 @@ export class Cascader extends FormValueControl<readonly string[]> {
   /** The branches opened while browsing, top level first. */
   protected readonly trail = signal<readonly string[]>([]);
   protected readonly active = signal<ActiveOption>({ column: 0, index: 0 });
-  protected readonly phone = toSignal(
-    inject(BreakpointObserver)
-      .observe('(max-width: 599.98px)')
-      .pipe(map((state) => state.matches)),
-    { initialValue: false },
-  );
+  /** One column at a time when the app is phone-wide (on a phone, or always in a mobile-only app). */
+  private readonly appIsWide = appIsAtLeast(PHONE_MAX_WIDTH);
+  protected readonly phone = computed(() => !this.appIsWide());
   protected readonly positions = DROPDOWN_POSITIONS;
 
   protected readonly text = computed(() =>

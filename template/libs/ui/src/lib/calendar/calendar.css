@@ -147,7 +147,8 @@
 }
 
 /* Phones: a compact grid, the day's number centered, a dot per event. */
-@media (max-width: 639px) {
+/* The space it is in, not the screen (the template matches it with @2xl, 672 px). */
+@container (max-width: 671.98px) {
   .ui-calendar-dots {
     display: flex;
   }

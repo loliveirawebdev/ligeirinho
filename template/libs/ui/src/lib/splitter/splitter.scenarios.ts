@@ -18,7 +18,7 @@ interface SplitterPreviewModel {
   imports: [DetailList, Splitter],
   template: `
     @let m = model();
-    <div class="p-4 sm:p-8">
+    <div class="p-4 @2xl:p-8">
       <ui-splitter
         class="h-[420px] rounded-md border border-outline-variant"
         [handleLabel]="m.handleLabel"

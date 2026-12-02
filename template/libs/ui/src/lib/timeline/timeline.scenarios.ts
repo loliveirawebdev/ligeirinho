@@ -11,7 +11,7 @@ interface TimelinePreviewModel {
   selector: 'ui-timeline-preview',
   imports: [Timeline],
   template: `
-    <div class="max-w-xl p-4 sm:p-8">
+    <div class="max-w-xl p-4 @2xl:p-8">
       <ui-timeline [label]="model().label" [events]="model().events" />
     </div>
   `,

@@ -14,7 +14,7 @@ interface CascaderPreviewModel {
   selector: 'ui-cascader-preview',
   imports: [Cascader],
   template: `
-    <div class="max-w-md p-4 sm:p-8">
+    <div class="max-w-md p-4 @2xl:p-8">
       <ui-cascader
         [label]="model().label"
         [backLabel]="model().backLabel"

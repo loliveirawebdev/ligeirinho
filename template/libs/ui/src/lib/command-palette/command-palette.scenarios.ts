@@ -17,7 +17,7 @@ interface CommandPalettePreviewModel {
   selector: 'ui-command-palette-preview',
   imports: [Kbd, MatButtonModule, CommandPaletteShortcut],
   template: `
-    <div class="flex items-center gap-3 p-4 sm:p-8" (uiCommandPaletteShortcut)="open()">
+    <div class="flex items-center gap-3 p-4 @2xl:p-8" (uiCommandPaletteShortcut)="open()">
       <button matButton="outlined" type="button" (click)="open()">{{ model().open }}</button>
       <ui-kbd [keys]="model().shortcut" />
     </div>

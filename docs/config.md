@@ -18,9 +18,12 @@ docs:
   areas: docs/areas
   features: docs/features
 
+layout:
+  target: responsive         # responsive | mobile: phones only, locked to a phone column (rules/responsive.md)
+
 preview:
   url: http://localhost:4200/__preview
-  widths: 390,768,1280
+  widths: 390,768,1280       # mobile: 360,390,430 (the default for mobile; nothing over 480)
 
 copy:
   source: en                 # the locale texts are written in first and approved in
@@ -39,7 +42,8 @@ adoption:
 | `commands.preview` | if there's a front end | preview skill |
 | `commands.e2e` | no | on demand |
 | `docs.areas`, `docs.features` | no (default `docs/areas`, `docs/features`) | skills, stop hook |
-| `preview.url`, `preview.widths` | no (defaults above) | preview skill, `e2e-kit` |
+| `layout.target` | no (default `responsive`) | rules/responsive.md, plan/preview/catalog skills, `e2e-kit` (`readLayoutConfig`); the template's `LAYOUT_TARGET` must match |
+| `preview.url`, `preview.widths` | no (defaults above; `mobile`: 360,390,430) | preview skill, `e2e-kit` |
 | `copy.source`, `copy.locales` | no (default `en`) | `@ligeirinho/copy-text` lint (through `readCopyConfig`), plan and preview skills |
 | `copy.register` | no (default `formal`) | plan and preview skills (rules/copy.md) |
 | `adoption.enabled` | no (default `false`) | every rule |

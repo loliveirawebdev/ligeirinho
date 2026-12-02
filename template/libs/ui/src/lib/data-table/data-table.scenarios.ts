@@ -70,7 +70,7 @@ const LOAD_TIME_MS = 900;
   selector: 'ui-data-table-preview',
   imports: [DataTable, MatButtonModule, MatIconModule],
   template: `
-    <div class="mx-auto max-w-5xl p-4 sm:p-8">
+    <div class="mx-auto max-w-5xl p-4 @2xl:p-8">
       <ui-data-table
         [label]="model().label"
         [columns]="model().columns"

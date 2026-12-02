@@ -24,7 +24,10 @@ export {
 export {
   DEFAULT_PREVIEW_BREAKPOINTS,
   DEFAULT_PREVIEW_VIEWPORTS,
+  MOBILE_PREVIEW_BREAKPOINTS,
+  MOBILE_PREVIEW_VIEWPORTS,
   type PreviewBreakpoint,
+  type PreviewLayout,
   type PreviewOptions,
   type PreviewTheme,
   type PreviewViewport,

@@ -1,5 +1,4 @@
 import { type CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import {
   afterNextRender,
   booleanAttribute,
@@ -15,7 +14,6 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
@@ -24,7 +22,7 @@ import { MatPaginatorIntl, MatPaginatorModule, type PageEvent } from '@angular/m
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSortModule, type Sort } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
-import { map } from 'rxjs';
+import { hostIsAtLeast } from '../space-width';
 
 export interface DataTableColumn {
   readonly key: string;
@@ -153,7 +151,7 @@ const MOVE_COLUMN = 'ui-move';
 const SELECT_COLUMN = 'ui-select';
 
 /** Wide enough for a table; under it, the rows become a list (a title, then each other column a line under it). */
-const TABLE_MEDIA_QUERY = '(min-width: 600px)';
+const TABLE_MIN_WIDTH = 600;
 
 /**
  * Records the user scans and opens: a Material table on wide screens, a list on phones, every row one target. The
@@ -222,10 +220,8 @@ export class DataTable {
   /** The user moved a row (reorder): pass the rows in their new order. */
   readonly rowMoved = output<DataTableMove>();
 
-  protected readonly isWide = toSignal(
-    inject(BreakpointObserver).observe(TABLE_MEDIA_QUERY).pipe(map((state) => state.matches)),
-    { initialValue: false },
-  );
+  /** Measured on the table itself, so it is a list wherever it is narrow: a phone, a side panel, a mobile-only app. */
+  protected readonly isWide = hostIsAtLeast(TABLE_MIN_WIDTH);
   protected readonly columnKeys = computed(() => [
     ...(this.reorder() ? [MOVE_COLUMN] : []),
     ...(this.selection() ? [SELECT_COLUMN] : []),

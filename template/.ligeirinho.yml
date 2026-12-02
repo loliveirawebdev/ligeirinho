@@ -11,9 +11,12 @@ docs:
   areas: docs/areas
   features: docs/features
 
+layout:
+  target: responsive        # responsive | mobile: phones only, locked to a phone column (rules/responsive.md)
+
 preview:
   url: http://localhost:4200/__preview
-  widths: 390,768,1280
+  widths: 390,768,1280      # mobile: 360,390,430
 
 copy:
   source: en                # the locale texts are written in first and approved in

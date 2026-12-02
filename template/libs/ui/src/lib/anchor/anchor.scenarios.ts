@@ -21,7 +21,7 @@ interface AnchorPreviewModel {
   imports: [Anchor],
   template: `
     @let m = model();
-    <div class="mx-auto grid max-w-5xl gap-8 p-4 sm:p-8 lg:grid-cols-[1fr_220px]">
+    <div class="mx-auto grid max-w-5xl gap-8 p-4 @2xl:p-8 @5xl:grid-cols-[1fr_220px]">
       <article class="min-w-0">
         <h1 class="text-headline-small">{{ m.title }}</h1>
         @for (section of m.sections; track section.id) {
@@ -38,7 +38,7 @@ interface AnchorPreviewModel {
         }
       </article>
       <!-- The column holds the anchor; the anchor sticks inside it. Hidden on phones, where the page is short enough to scroll. -->
-      <div class="hidden lg:block">
+      <div class="hidden @5xl:block">
         <ui-anchor [items]="m.items" [label]="m.label" />
       </div>
     </div>

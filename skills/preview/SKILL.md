@@ -1,12 +1,16 @@
 ---
 name: preview
-description: Renders the feature's new screens in the project's previewer (/__preview) with their scenarios, one at a time at 390/768/1280, light and dark, and asks the user to approve them. Use after the plan is approved when the feature has a new or changed screen.
+description: Renders the feature's new screens in the project's previewer (/__preview) with their scenarios, one at a time at the project's widths (390/768/1280, or phones only when layout.target is mobile), light and dark, and asks the user to approve them. Use after the plan is approved when the feature has a new or changed screen.
 ---
 
 # Preview
 
 The real screens are the reference. No drawing on a canvas and rebuilding later: the view you write here is the one
 that ships.
+
+**Widths.** Read `layout.target` and `preview.widths` in `.ligeirinho.yml`. `responsive` (default): 390, 768 and
+1280. `mobile`: only the phone widths (360, 390, 430) plus one look at 1280 to see the app stays in its column;
+design no tablet or desktop layout and follow rules/responsive.md "Mobile only". Below, "the widths" means these.
 
 ## Steps
 
@@ -32,10 +36,10 @@ that ships.
    shows, or tell the user the project wasn't created from the template.
 6. Start the previewer (`commands.preview` in `.ligeirinho.yml`) and open `/__preview` in a browser your agent can
    drive. It shows one scenario at a time, and everything is in the URL:
-   `/__preview?entry=<id>&scenario=<name>&w=390&h=844&theme=dark`. Walk each scenario at 390, 768 and 1280, light
-   and dark, and check that its play steps (panel at the bottom) all pass.
+   `/__preview?entry=<id>&scenario=<name>&w=390&h=844&theme=dark`. Walk each scenario at the widths, light and
+   dark, and check that its play steps (panel at the bottom) all pass.
 7. **Look at it, with screenshots.** Take a screenshot of every scenario at 390 and 1280 (768 too when the layout
-   changes there), light and dark, in a browser you drive, or run the responsive e2e
+   changes there; a mobile-only app: 360, 430 and the column at 1280), light and dark, in a browser you drive, or run the responsive e2e
    (`commands.e2e`), which saves them in `apps/e2e/test-results/screens/<entry>/`. Open every image. Never review
    from the code alone: the problems the user sends back (an icon off its line, text touching an edge, a button
    of another height) only show in the picture.

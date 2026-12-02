@@ -46,7 +46,7 @@ exists in a scenario or factory).
 | Unit | domain, use cases (with fakes), view-models | Vitest |
 | Component | the view with each scenario: renders, emits outputs | Vitest + Angular Testing Library |
 | Integration | infrastructure adapters against a real Postgres in Docker; authorization of each route | Vitest + Supertest |
-| Responsive | each scenario at 390/768/1280 (see [responsive.md](responsive.md)) | Playwright |
+| Responsive | each scenario at 390/768/1280, or at phone widths and the locked column for a mobile-only app (see [responsive.md](responsive.md)) | Playwright |
 | E2E | critical journeys (see [e2e.md](e2e.md)) | Playwright |
 
 Every new route has tests for **who can and who can't** call it (see [security.md](security.md)).

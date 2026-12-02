@@ -21,7 +21,7 @@ interface CalendarPreviewModel {
   selector: 'ui-calendar-preview',
   imports: [Calendar],
   template: `
-    <div class="mx-auto max-w-5xl p-4 sm:p-8">
+    <div class="mx-auto max-w-5xl p-4 @2xl:p-8">
       <ui-calendar
         [month]="model().month"
         [today]="model().today"

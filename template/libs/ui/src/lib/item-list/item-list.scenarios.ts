@@ -6,7 +6,7 @@ import { ItemList, type ListItem } from './item-list';
   selector: 'ui-item-list-preview',
   imports: [ItemList],
   template: `
-    <div class="mx-auto max-w-2xl p-4 sm:p-8"><ui-item-list [label]="model().label" [items]="model().items" /></div>
+    <div class="mx-auto max-w-2xl p-4 @2xl:p-8"><ui-item-list [label]="model().label" [items]="model().items" /></div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

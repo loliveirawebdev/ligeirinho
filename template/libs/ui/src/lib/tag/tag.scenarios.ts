@@ -10,7 +10,7 @@ interface TagPreviewModel {
   selector: 'ui-tag-preview',
   imports: [Tag],
   template: `
-    <div class="flex flex-wrap gap-2 p-4 sm:p-8">
+    <div class="flex flex-wrap gap-2 p-4 @2xl:p-8">
       @for (tag of model().tags; track tag.label) {
         <ui-tag [label]="tag.label" [tone]="tag.tone" [icon]="tag.icon" />
       }

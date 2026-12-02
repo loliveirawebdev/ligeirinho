@@ -15,7 +15,7 @@ interface InputGroupPreviewModel {
   selector: 'ui-input-group-preview',
   imports: [InputGroup],
   template: `
-    <div class="mx-auto max-w-2xl p-4 sm:p-8">
+    <div class="mx-auto max-w-2xl p-4 @2xl:p-8">
       <ui-input-group
         [label]="model().label"
         [placeholder]="model().placeholder"

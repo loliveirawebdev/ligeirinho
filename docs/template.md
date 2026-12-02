@@ -1,7 +1,9 @@
 # The template
 
 `template/` is the starting point for new projects. `scripts/init.sh <dir>` copies it, names the project after the
-folder (or `--name`) and makes the first commit. The project installs ligeirinho's packages from this repository's
+folder (or `--name`) and makes the first commit. `--layout mobile` makes it phones only: `layout.target: mobile`,
+phone widths and `LAYOUT_TARGET = 'mobile'`, so the app is locked to a phone column on wider screens
+(rules/responsive.md "Mobile only"). The project installs ligeirinho's packages from this repository's
 [GitHub Releases](https://github.com/loliveirawebdev/ligeirinho/releases): public tarballs, no registry and no
 token.
 

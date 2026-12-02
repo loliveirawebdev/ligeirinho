@@ -14,7 +14,7 @@ interface TreeSelectPreviewModel {
   selector: 'ui-tree-select-preview',
   imports: [TreeSelect],
   template: `
-    <div class="max-w-md p-4 sm:p-8">
+    <div class="max-w-md p-4 @2xl:p-8">
       <ui-tree-select
         [label]="model().label"
         [labels]="model().labels"

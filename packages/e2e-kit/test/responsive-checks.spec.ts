@@ -105,6 +105,24 @@ test('names exact viewports by width and height', () => {
   ]);
 });
 
+test('checks a mobile-only app at its locked widths, where it must stay a phone column', () => {
+  const runs = testsOf('locked.fake.ts');
+  const errors = runs.find((reportedTest) => reportedTest.title === 'responsive 1280px-locked light')?.errors ?? [];
+
+  expect(runs.map((reportedTest) => [reportedTest.title, reportedTest.status])).toEqual([
+    ['responsive 390px light', 'passed'],
+    ['responsive 1280px-locked light', 'failed'],
+  ]);
+  expect(errors.join('\n')).toContain(
+    '[column/stretched 1280px-locked light] not locked: the app is 1280px wide, over the 480px phone column',
+  );
+  expect(errors.join('\n')).toContain(
+    '[column/viewportQuery 1280px-locked light] the column changes on a wide screen (a viewport media query',
+  );
+  expect(errors.join('\n')).not.toContain('column/locked');
+  expect(errors.join('\n')).not.toContain('column/containerQuery');
+});
+
 test('passes with an annotation when the previewer lists no scenarios', () => {
   const [emptyRun] = testsOf('empty.fake.ts');
 

@@ -11,7 +11,8 @@ Short. No documents nobody rereads. Only what someone needs to build and review 
 
 1. Read the rules the feature touches in the plugin's `rules/` (at least `architecture`, `security`, `scale` and,
    if there's a screen, `mvvm`, `responsive`, `design` and `copy`; if there's a route, `rest-api`).
-   With a screen, also read the project's catalog (`libs/ui/README.md`) and its glossary (`docs/glossary.md`).
+   With a screen, also read the project's catalog (`libs/ui/README.md`) and its glossary (`docs/glossary.md`), and
+   `layout.target` in `.ligeirinho.yml`: with `mobile`, plan phone screens only (rules/responsive.md "Mobile only").
 2. **Search the web** for how the problem is usually solved: established patterns, official docs for the stack's
    libraries, OWASP (API Top 10, ASVS, Cheat Sheets). Keep the URLs.
 

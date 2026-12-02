@@ -30,7 +30,7 @@ function formatSize(bytes: number): string {
   selector: 'ui-file-upload-preview',
   imports: [FileUpload],
   template: `
-    <div class="mx-auto max-w-xl p-4 sm:p-8">
+    <div class="mx-auto max-w-xl p-4 @2xl:p-8">
       <ui-file-upload
         [title]="model().title"
         [browseLabel]="model().browseLabel"

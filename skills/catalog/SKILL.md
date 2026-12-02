@@ -32,7 +32,7 @@ first, and the screen uses it.
 6. **The gate:** when the hand-built version is recognizable (an element, an attribute, a class), add it to
    `catalog` in `eslint.config.mjs` so screens can't rebuild it. `catalog.spec.ts` fails a component missing any
    file above.
-7. **Look at it** in the previewer at 390 and 1280, light and dark, with screenshots, and review it with
+7. **Look at it** in the previewer at 390 and 1280 (a mobile-only project: 360, 430 and the column at 1280), light and dark, with screenshots, and review it with
    `rules/design.md` ("The review"), as for a screen.
 
 Then go back to the screen that needed it.

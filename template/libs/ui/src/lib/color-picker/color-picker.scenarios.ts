@@ -14,7 +14,7 @@ interface ColorPickerPreviewModel {
   selector: 'ui-color-picker-preview',
   imports: [ColorPicker],
   template: `
-    <div class="mx-auto max-w-md p-4 sm:p-8">
+    <div class="mx-auto max-w-md p-4 @2xl:p-8">
       <ui-color-picker
         [label]="model().label"
         [swatches]="model().swatches"

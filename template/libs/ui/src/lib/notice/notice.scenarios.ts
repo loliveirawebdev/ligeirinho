@@ -19,7 +19,7 @@ const TONES: readonly NoticeTone[] = ['neutral', 'success', 'error'];
   selector: 'ui-notice-preview',
   imports: [MatButtonModule, Notice],
   template: `
-    <div class="mx-auto flex max-w-2xl flex-col gap-4 p-4 sm:p-8">
+    <div class="mx-auto flex max-w-2xl flex-col gap-4 p-4 @2xl:p-8">
       @for (tone of tones; track tone) {
         <ui-notice [tone]="tone" [title]="model().title" [message]="model().message">
           @if (model().secondaryAction) {

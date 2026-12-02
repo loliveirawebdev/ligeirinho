@@ -82,7 +82,8 @@
   gap: 8px;
 }
 
-@media (max-width: 599.98px) {
+/* The space it is in, not the screen: a mobile-only app stacks on a desktop too. */
+@container (max-width: 599.98px) {
   .ui-transfer {
     grid-template-columns: minmax(0, 1fr);
   }

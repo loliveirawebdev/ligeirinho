@@ -216,11 +216,11 @@
       }
     </mat-toolbar>
     <main
-      class="ui-shell-page"
+      class="ui-shell-page @container"
       [class.ui-shell-page-inset]="isWide()"
       [class.ui-shell-page-beside-aside]="aside() && isAsideWide()"
     >
-      <div class="px-4 pt-6 pb-16 sm:px-6 lg:px-8"><ng-content /></div>
+      <div class="px-4 pt-6 pb-16 @2xl:px-6 @5xl:px-8"><ng-content /></div>
     </main>
   </mat-sidenav-content>
 </mat-sidenav-container>

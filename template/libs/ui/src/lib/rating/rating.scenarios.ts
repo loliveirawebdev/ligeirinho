@@ -15,7 +15,7 @@ interface RatingPreviewModel {
   selector: 'ui-rating-preview',
   imports: [Rating],
   template: `
-    <div class="mx-auto max-w-md p-4 sm:p-8">
+    <div class="mx-auto max-w-md p-4 @2xl:p-8">
       <ui-rating
         [label]="model().label"
         [starLabel]="starLabel"

@@ -1,8 +1,6 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { CdkConnectedOverlay, CdkOverlayOrigin, type ConnectedPosition } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output, signal, ViewEncapsulation } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,7 +9,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { map } from 'rxjs';
+import { hostIsAtLeast } from '../space-width';
 
 /** A page in the navigation. */
 export interface ShellLink {
@@ -84,10 +82,10 @@ const ACCOUNT_CARD_POSITIONS: ConnectedPosition[] = [
   { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -8 },
 ];
 
-/** Wide enough to keep the navigation open beside the content. */
-const SIDE_NAVIGATION_MEDIA_QUERY = '(min-width: 840px)';
+/** Wide enough (the shell, in px) to keep the navigation open beside the content. */
+const SIDE_NAVIGATION_MIN_WIDTH = 840;
 /** Wide enough to keep the right-hand panel open beside the page too. */
-const SIDE_ASIDE_MEDIA_QUERY = '(min-width: 1200px)';
+const SIDE_ASIDE_MIN_WIDTH = 1200;
 
 /**
  * The frame of an app with several sections (a back office, a dashboard): the product name and the navigation in a
@@ -168,14 +166,9 @@ export class AppShell {
       .join(''),
   );
 
-  protected readonly isWide = toSignal(
-    inject(BreakpointObserver).observe(SIDE_NAVIGATION_MEDIA_QUERY).pipe(map((state) => state.matches)),
-    { initialValue: false },
-  );
-  protected readonly isAsideWide = toSignal(
-    inject(BreakpointObserver).observe(SIDE_ASIDE_MEDIA_QUERY).pipe(map((state) => state.matches)),
-    { initialValue: false },
-  );
+  /** Measured on the shell itself: phone-wide in a mobile-only app on any screen. */
+  protected readonly isWide = hostIsAtLeast(SIDE_NAVIGATION_MIN_WIDTH);
+  protected readonly isAsideWide = hostIsAtLeast(SIDE_ASIDE_MIN_WIDTH);
   protected readonly drawerOpen = signal(false);
   protected readonly asideOpen = signal(false);
 

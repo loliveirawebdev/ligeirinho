@@ -15,7 +15,7 @@ interface SkeletonPreviewModel {
   selector: 'ui-skeleton-preview',
   imports: [Skeleton],
   template: `
-    <div class="max-w-xl p-4 sm:p-8">
+    <div class="max-w-xl p-4 @2xl:p-8">
       <div [class]="model().inCard ? 'rounded-md border border-outline-variant p-4' : ''">
         <ui-skeleton [label]="model().label" [rows]="model().rows" [lines]="model().lines" [avatar]="model().avatar" />
       </div>

@@ -13,7 +13,7 @@ interface NotificationPreviewModel {
   selector: 'ui-notification-preview',
   imports: [MatButtonModule],
   template: `
-    <div class="p-4 sm:p-8">
+    <div class="p-4 @2xl:p-8">
       <button matButton="outlined" type="button" (click)="showAll()">{{ model().show }}</button>
     </div>
   `,

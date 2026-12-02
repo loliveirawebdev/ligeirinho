@@ -50,7 +50,8 @@
 }
 
 /* On phones a row is too narrow: its panels stack, divided across instead. */
-@media (max-width: 767px) {
+/* The space it is in, not the screen: a mobile-only app stacks on a desktop too. */
+@container (max-width: 767px) {
   .ui-panel[data-split='row'] > .ui-panel-body {
     flex-direction: column;
   }

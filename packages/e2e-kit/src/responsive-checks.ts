@@ -5,7 +5,10 @@ import path from 'node:path';
 import { checkClickablesInView } from './checks/clickables-in-view.js';
 import { checkIconsRendered } from './checks/icons-rendered.js';
 import { checkNoHorizontalScroll } from './checks/no-horizontal-scroll.js';
+import { checkColumnMatchesPhone } from './checks/column-layout.js';
+import { checkPhoneColumn } from './checks/phone-column.js';
 import { checkTouchTargetSize } from './checks/touch-target-size.js';
+import type { LockedLayout } from './layout-config.js';
 import { type PreviewManifest, type PreviewTheme, buildRenderUrl, readPreviewManifest } from './preview-manifest.js';
 
 export interface ResponsiveChecksOptions<
@@ -18,6 +21,12 @@ export interface ResponsiveChecksOptions<
   readonly widths?: readonly number[];
   /** Exact sizes to check at (a phone in portrait and landscape, say). Named `responsive 390x844 light`. */
   readonly viewports?: readonly ResponsiveViewport[];
+  /**
+   * A mobile-only app (`layout.target: mobile`): also checks every scenario at these wide screens, where the element
+   * marked `data-ligeirinho-shell` must stay a centred column at most `maxWidth` wide. Named
+   * `responsive 1280px-locked light`. `readLayoutConfig` gives it. Default: none.
+   */
+  readonly locked?: LockedLayout;
   readonly themes: readonly PreviewTheme[];
   /** Viewport height for `widths`. Default 900. */
   readonly height?: number;
@@ -54,8 +63,10 @@ export interface ResponsiveViewport {
 type ResponsiveSettings = Omit<ResponsiveChecksOptions<{ page: Page }, object>, 'test'>;
 
 interface CheckedViewport extends ResponsiveViewport {
-  /** `390px` for a width, `390x844` for an exact viewport. */
+  /** `390px` for a width, `390x844` for an exact viewport, `1280px-locked` for a locked width. */
   readonly name: string;
+  /** Set on a locked width: the widest the app's column may be. */
+  readonly lockedMaxWidth?: number;
 }
 
 /** One test's share: a viewport, a theme and every `count`-th entry from `index`. */
@@ -64,6 +75,12 @@ interface CheckedRun {
   readonly theme: PreviewTheme;
   readonly group: { readonly index: number; readonly count: number };
   readonly withAccessibility: boolean;
+}
+
+interface ScenarioCheckSettings {
+  readonly screenshotsDir: string | undefined;
+  readonly withAccessibility: boolean;
+  readonly lockedMaxWidth: number | undefined;
 }
 
 interface ScenarioToCheck {
@@ -103,7 +120,8 @@ const RENDER_MARKER = `html[${RENDER_STATE_ATTRIBUTE}]`;
  * Declares `groups` tests per (width or viewport, theme). Each test reads the previewer's scenario list, takes its
  * share of the entries and opens every scenario on its own render page, one at a time, after its `play` steps ran.
  * Soft assertions report every problem in a single run: a failed play, horizontal scroll, clickables out of view,
- * touch targets under 40 × 40 px, icons drawn as text and WCAG 2.1 A/AA axe violations (at the first viewport, unless
+ * touch targets under 40 × 40 px, icons drawn as text, an app that leaves its phone column at a `locked` width (or lays the column out differently there than on a phone
+ * as wide as it) and WCAG 2.1 A/AA axe violations (at the first viewport, unless
  * `accessibility: 'every-viewport'`). With `screenshotsDir`, it also saves a screenshot of each one.
  */
 export function responsiveChecks<TestArgs extends { page: Page }, WorkerArgs extends object>(
@@ -174,11 +192,15 @@ function checkedViewports(settings: ResponsiveSettings): CheckedViewport[] {
     ...viewport,
     name: `${viewport.width}x${viewport.height}`,
   }));
-  const viewports = [...fromWidths, ...exact];
-  if (viewports.length === 0) {
+  if (fromWidths.length + exact.length === 0) {
     throw new Error('responsiveChecks needs at least one entry in `widths` or `viewports`.');
   }
-  return viewports;
+  const locked = settings.locked;
+  const lockedWidths =
+    locked === undefined
+      ? []
+      : locked.widths.map((width) => ({ width, height, name: `${width}px-locked`, lockedMaxWidth: locked.maxWidth }));
+  return [...fromWidths, ...exact, ...lockedWidths];
 }
 
 async function checkEveryScenario(page: Page, options: ResponsiveSettings, run: CheckedRun): Promise<void> {
@@ -197,7 +219,11 @@ async function checkEveryScenario(page: Page, options: ResponsiveSettings, run: 
   await page.emulateMedia({ colorScheme: theme });
   for (const scenario of scenarios) {
     await playwrightTest.step(scenario.label, () =>
-      checkScenario(page, scenario, { screenshotsDir: options.screenshotsDir, withAccessibility: run.withAccessibility }),
+      checkScenario(page, scenario, {
+        screenshotsDir: options.screenshotsDir,
+        withAccessibility: run.withAccessibility,
+        lockedMaxWidth: viewport.lockedMaxWidth,
+      }),
     );
   }
 }
@@ -227,7 +253,7 @@ async function listScenarios(
 async function checkScenario(
   page: Page,
   scenario: ScenarioToCheck,
-  { screenshotsDir, withAccessibility }: { readonly screenshotsDir: string | undefined; readonly withAccessibility: boolean },
+  { screenshotsDir, withAccessibility, lockedMaxWidth }: ScenarioCheckSettings,
 ): Promise<void> {
   await page.goto(scenario.url);
   await page.locator(RENDER_MARKER).waitFor({ state: 'attached' });
@@ -242,17 +268,36 @@ async function checkScenario(
       return;
     }
   }
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await waitForFonts(page);
   await checkNoHorizontalScroll(page, scenario.label);
   await checkClickablesInView(page, scenario.label);
   await checkTouchTargetSize(page, scenario.label);
   await checkIconsRendered(page, scenario.label);
+  if (lockedMaxWidth !== undefined) {
+    await checkPhoneColumn(page, lockedMaxWidth, scenario.label);
+  }
   if (withAccessibility) {
     await checkAccessibility(page, scenario.label);
   }
   if (screenshotsDir !== undefined) {
     await saveScreenshot(page, path.join(screenshotsDir, scenario.screenshotPath));
   }
+  if (lockedMaxWidth !== undefined) {
+    await checkColumnMatchesPhone(
+      page,
+      { url: scenario.url, maxWidth: lockedMaxWidth, waitUntilReady: waitForRender },
+      scenario.label,
+    );
+  }
+}
+
+async function waitForFonts(page: Page): Promise<void> {
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+}
+
+async function waitForRender(page: Page): Promise<void> {
+  await page.locator(RENDER_MARKER).waitFor({ state: 'attached' });
+  await waitForFonts(page);
 }
 
 async function saveScreenshot(page: Page, filePath: string): Promise<void> {

@@ -13,7 +13,7 @@ interface TransferPreviewModel {
   selector: 'ui-transfer-preview',
   imports: [Transfer],
   template: `
-    <div class="mx-auto max-w-4xl p-4 sm:p-8">
+    <div class="mx-auto max-w-4xl p-4 @2xl:p-8">
       <ui-transfer [items]="model().items" [labels]="model().labels" [disabled]="model().disabled ?? false" [(value)]="value" />
     </div>
   `,

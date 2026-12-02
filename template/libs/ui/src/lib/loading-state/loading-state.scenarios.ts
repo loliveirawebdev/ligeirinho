@@ -5,7 +5,7 @@ import { LoadingState } from './loading-state';
 @Component({
   selector: 'ui-loading-state-preview',
   imports: [LoadingState],
-  template: `<div class="mx-auto max-w-2xl p-4 sm:p-8"><ui-loading-state [label]="model().label" /></div>`,
+  template: `<div class="mx-auto max-w-2xl p-4 @2xl:p-8"><ui-loading-state [label]="model().label" /></div>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class LoadingStatePreview {

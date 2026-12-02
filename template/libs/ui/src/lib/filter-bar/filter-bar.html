@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-3" [class.md:flex-row]="filtersPosition() === 'beside'" [class.md:items-start]="filtersPosition() === 'beside'" [class.md:gap-4]="filtersPosition() === 'beside'">
-  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full md:max-w-sm">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full @3xl:max-w-sm">
     <mat-label>{{ searchLabel() }}</mat-label>
     <mat-icon matPrefix aria-hidden="true">search</mat-icon>
     <input matInput type="search" autocomplete="off" [value]="query()" (input)="updateQuery($event)" />
