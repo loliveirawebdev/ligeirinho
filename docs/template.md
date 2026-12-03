@@ -21,7 +21,7 @@ feature has an example to follow in every layer.
 | `apps/e2e` | Playwright journeys and responsive checks over every preview scenario |
 | `prisma/` | schema and migrations |
 | `bruno/` | one request per route, kept in sync with the contract |
-| `docker/`, `compose.yaml`, `Makefile`, `tools/check.sh` | everything runs in the toolbox container |
+| `docker/`, `compose.yaml` (`compose.ci.yaml` in CI), `Makefile`, `tools/check.sh` | everything runs in the toolbox container |
 | `.ligeirinho.yml`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.codex/` | ligeirinho enabled for each agent |
 
 ## Versions
@@ -43,7 +43,9 @@ changes). A local run never widens to a full one; the full run is CI's:
    `ligeirinho-bruno drift`.
 
 `make gate` runs the same for everything in a fresh container. CI runs it on every push to `main` and every pull
-request (`.github/workflows/gate.yml`); the local hooks never do.
+request (`.github/workflows/gate.yml`); the local hooks never do. CI keeps the Nx cache and the pnpm store between
+runs (`compose.ci.yaml` puts them in `.ci-cache/`, which `actions/cache` restores and saves only after a green run,
+keyed by the lockfile, `nx.json` and the toolbox Dockerfile), so tasks whose inputs did not change are replayed.
 
 ## The e2e (on demand)
 

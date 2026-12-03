@@ -2,6 +2,10 @@
 # integration tests, build, API contract, copied code and the whole git history for secrets. Locally `make check`
 # looks only at what changed. The e2e (journeys and responsive checks) are slow and need the whole stack: they run
 # locally, on demand (`make e2e`, `make e2e-changed`), never here.
+#
+# The Nx cache and the pnpm store are kept between runs (compose.ci.yaml): a task whose inputs did not change is
+# replayed, so a push that touches a few projects checks those and what depends on them. The cache is keyed by the
+# lockfile, the Nx and toolbox configuration, and starts over when any of them changes.
 name: gate
 
 on:
@@ -13,6 +17,9 @@ concurrency:
   group: gate-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  COMPOSE_FILE: compose.yaml:compose.ci.yaml
+
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -22,7 +29,20 @@ jobs:
         with:
           # gitleaks scans the whole history.
           fetch-depth: 0
+      - name: Restore the Nx cache and the pnpm store
+        uses: actions/cache/restore@v4
+        with:
+          path: .ci-cache
+          key: gate-${{ hashFiles('pnpm-lock.yaml', 'nx.json', 'docker/toolbox.Dockerfile') }}-${{ github.sha }}
+          restore-keys: gate-${{ hashFiles('pnpm-lock.yaml', 'nx.json', 'docker/toolbox.Dockerfile') }}-
       - name: Start the toolbox and databases, install, migrate
         run: make up
       - name: Full gate
         run: make gate
+      # Only a green run saves: a cache never carries the results of a failed gate forward.
+      - name: Save the Nx cache and the pnpm store
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .ci-cache
+          key: gate-${{ hashFiles('pnpm-lock.yaml', 'nx.json', 'docker/toolbox.Dockerfile') }}-${{ github.sha }}

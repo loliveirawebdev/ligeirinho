@@ -64,3 +64,6 @@ playwright-report
 
 # bruno: written by make bruno-env (test tokens)
 bruno/environments/local.bru
+
+# CI caches (compose.ci.yaml)
+/.ci-cache

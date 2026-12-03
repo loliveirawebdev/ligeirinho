@@ -1,0 +1,11 @@
+# CI only (COMPOSE_FILE=compose.yaml:compose.ci.yaml in .github/workflows): the Nx cache and the pnpm store live in
+# folders of the runner instead of Docker volumes, so actions/cache can keep them from one run to the next. Nx then
+# replays every task whose inputs did not change; the rest runs as usual.
+services:
+  toolbox:
+    environment:
+      # Old entries go first, so the saved cache stays small enough to restore in seconds.
+      NX_MAX_CACHE_SIZE: 1GB
+    volumes:
+      - ./.ci-cache/nx:/nx-cache
+      - ./.ci-cache/pnpm-store:/pnpm-store
