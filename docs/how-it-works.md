@@ -18,13 +18,15 @@
 | `session-start.sh` | `SessionStart` | loads the flow; says which feature and stage are in progress |
 | `before-commit.sh` | `PreToolUse` on the shell with `git commit` | runs `commands.test`; blocks the commit if it fails (reports exit 137 as memory) |
 | `pure-view.sh` | `PreToolUse` on file edits to `*.view.ts` | blocks `inject()` and constructors with dependencies |
-| `stop.sh` | `Stop` | with the feature in `close`, the turn can't end without a green gate on the current commit, a clean tree and the feature note |
+| `stop.sh` | `Stop` | with the feature in `close`, the turn can't end without a green gate and a green e2e run on the current commit, a clean tree and the feature note |
 
 ## Scripts the agent calls
 
 - `scripts/state.sh NNN-name <stage>` / `--clear`: stores the stage in `.ligeirinho/state.json`.
-- `scripts/gate.sh [full]`: runs the gate with a machine-wide lock (one gate at a time across parallel sessions),
-  translates exit 137 and writes `.ligeirinho/gate-green` with the commit.
+- `scripts/gate.sh [full]`: runs the gate with a machine-wide lock (one gate or e2e run at a time across parallel
+  sessions), translates exit 137 and writes `.ligeirinho/gate-green` with the commit.
+- `scripts/gate.sh e2e`: runs `commands.e2e_changed` (or `commands.e2e`) under the same lock and writes
+  `.ligeirinho/e2e-green` with the commit.
 
 ## Adoption
 

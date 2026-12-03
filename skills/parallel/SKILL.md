@@ -23,7 +23,7 @@ Each session starts in its own git worktree, from the current commit, and gets a
 
 ## Machine resources
 
-`gate.sh` has a lock: only one gate runs at a time on the machine, the others wait. Fast tests (`commands.test`)
+`gate.sh` has a lock: only one gate or e2e run (`gate.sh e2e`) at a time on the machine, the others wait. Fast tests (`commands.test`)
 run in the always-up toolbox, with `docker compose exec`. If something dies with exit 137, it's memory: wait for
 the other one to finish, don't hunt for a bug.
 

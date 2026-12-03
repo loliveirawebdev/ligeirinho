@@ -9,7 +9,7 @@ valid_stages="clarify plan preview build close"
 ensure_state_dir
 
 if [ "${1:-}" = "--clear" ]; then
-  rm -f "$(state_file)" "$(state_dir)/gate-green" "$(state_dir)/last-stop-block"
+  rm -f "$(state_file)" "$(state_dir)/gate-green" "$(state_dir)/e2e-green" "$(state_dir)/last-stop-block"
   echo "ligeirinho: no feature in progress."
   exit 0
 fi

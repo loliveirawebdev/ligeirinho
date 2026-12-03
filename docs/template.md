@@ -54,7 +54,9 @@ gate runs them**, local or CI, and no hook does. Run them locally, on demand:
   responsive checks of the screens it touches, since `origin/main` (skipped when it touches neither);
 - `make e2e`: every journey and every screen.
 
-The close stage asks for `make e2e-changed` green before a feature with a journey or a screen closes.
+The close stage runs `make e2e-changed` through the plugin's `scripts/gate.sh e2e` (machine-wide lock, green stamp
+on the commit) and doesn't close without it green; when the change touches no journey and no screen it selects
+nothing and passes.
 
 ## Releasing the packages
 

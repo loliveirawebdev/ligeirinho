@@ -14,7 +14,8 @@ context="$(cat "$LIGEIRINHO_PLUGIN_ROOT/FLOW.md")
 - Rules (read the ones the task touches before planning or writing code): $LIGEIRINHO_PLUGIN_ROOT/rules/
 - Ligeirinho scripts: $LIGEIRINHO_PLUGIN_ROOT/scripts/
   - \`state.sh <NNN-feature> <stage>\` records the current feature stage; \`state.sh --clear\` ends it.
-  - \`gate.sh\` runs the project gate with a machine-wide lock and records the green-gate stamp.
+  - \`gate.sh\` runs the project gate with a machine-wide lock and records the green-gate stamp; \`gate.sh e2e\`
+    does the same for the e2e of what changed.
 - Project config: $(config_file)"
 
 if [ "$(read_config adoption.enabled)" = "true" ]; then

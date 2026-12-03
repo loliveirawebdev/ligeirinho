@@ -44,8 +44,8 @@ has to write anything.
 **Why:** image comparison is brittle and needs someone looking at it. Properties catch what actually breaks and
 run on their own.
 
-**Enforced by:** `e2e-kit` (a ligeirinho package), run on demand (`make e2e-changed`) before a feature with screen
-changes closes.
+**Enforced by:** `e2e-kit` (a ligeirinho package), run on demand (`make e2e-changed`, through `gate.sh e2e`) before a
+feature with screen changes closes.
 
 ## Mobile only
 

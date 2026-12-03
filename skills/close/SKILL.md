@@ -5,8 +5,8 @@ description: Closes a ligeirinho feature - green gate, e2e for the journeys and 
 
 # Close
 
-The stop hook won't let the turn end while the feature is in `close` without a green gate on the current commit and
-without the note.
+The stop hook won't let the turn end while the feature is in `close` without a green gate and a green e2e run on the
+current commit and without the note.
 
 ## Steps
 
@@ -29,9 +29,10 @@ without the note.
 5. Commit docs **in the same commit** as the rule change when possible; otherwise, in a `docs(area): …` commit
    right after.
 6. **E2E**: no gate runs the e2e (they are slow and need the whole stack), so run them here, locally: the journeys
-   of the areas touched and the responsive checks of the screens touched, with `make e2e-changed` (a project without
-   it: `commands.e2e` in `.ligeirinho.yml`). Skip it only when the feature touches no journey and no screen. Red →
-   fix, commit, run it again.
-7. **Gate**: run `scripts/gate.sh` (machine lock and stamp). Red → fix, commit, run it again.
+   of the areas touched and the responsive checks of the screens touched, with `scripts/gate.sh e2e` (machine lock
+   and stamp; it runs `commands.e2e_changed`, or `commands.e2e` without it). When the feature touches no journey and
+   no screen, `make e2e-changed` selects nothing, passes and still stamps. Red → fix, commit, run it again.
+7. **Gate**: run `scripts/gate.sh` (machine lock and stamp). Red → fix, commit, run it again. A commit after
+   either run means running both again: the stamps are per commit.
 8. With the gate and the e2e green, run `scripts/state.sh --clear`.
 9. Tell the user in a few lines what was done and ask whether you can push. **Never push unless they ask.**

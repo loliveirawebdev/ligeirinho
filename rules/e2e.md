@@ -7,8 +7,8 @@ list, permission denied, payment… Real front end, API and database, **no mocks
 
 **Why:** e2e is expensive and slow. Everything else is already covered by unit, component and integration tests.
 
-**Enforced by:** the plan lists the journeys touched; **a new critical journey without e2e doesn't close**, and the
-journeys touched run green before a feature closes (close checklist).
+**Enforced by:** the plan lists the journeys touched; **a new critical journey without e2e doesn't close** (close
+checklist), and the stop hook doesn't let a feature close without a green e2e run on its last commit (`gate.sh e2e`).
 
 ## How to write them
 
@@ -29,5 +29,6 @@ The whole stack in Docker with a clean database, **locally and on demand only**:
 stack, so no gate runs them (not `make check`, not `make gate` or CI) and no hook does.
 
 - `make e2e-changed` → only the journeys of the areas the change touches (`libs/<area>/…` →
-  `<area>.journey.spec.ts`) and the journey specs it changed; the close stage runs it;
+  `<area>.journey.spec.ts`) and the journey specs it changed; the close stage runs it through `gate.sh e2e`, under
+  the same machine-wide lock as the gate (one heavy Docker run at a time);
 - `make e2e` → all of them.
