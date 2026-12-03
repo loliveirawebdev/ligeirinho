@@ -5,7 +5,7 @@ commands:
   gate: make check
   full_gate: make gate
   preview: make preview
-  e2e: make e2e
+  e2e: make e2e              # on demand only, never in a gate (make e2e-changed: only what changed)
 
 docs:
   areas: docs/areas

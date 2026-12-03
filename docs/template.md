@@ -40,12 +40,21 @@ changes). A local run never widens to a full one; the full run is CI's:
 3. `ligeirinho-jscpd` (copy-paste) and `gitleaks` (secrets, only in the new commits and changed files);
 4. integration tests against a fresh test database;
 5. the OpenAPI contract, when the API is affected: Spectral with `@ligeirinho/spectral-ruleset` and
-   `ligeirinho-bruno drift`;
-6. the e2e journeys of the areas the change touches and the responsive checks of the screens it touches (skipped
-   when it touches neither).
+   `ligeirinho-bruno drift`.
 
 `make gate` runs the same for everything in a fresh container. CI runs it on every push to `main` and every pull
 request (`.github/workflows/gate.yml`); the local hooks never do.
+
+## The e2e (on demand)
+
+The e2e journeys and the responsive checks over every preview scenario are slow and need the whole stack, so **no
+gate runs them**, local or CI, and no hook does. Run them locally, on demand:
+
+- `make e2e-changed`: the journeys of the areas the change touches (and the journey specs it changed) and the
+  responsive checks of the screens it touches, since `origin/main` (skipped when it touches neither);
+- `make e2e`: every journey and every screen.
+
+The close stage asks for `make e2e-changed` green before a feature with a journey or a screen closes.
 
 ## Releasing the packages
 

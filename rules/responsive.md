@@ -19,9 +19,9 @@ Every project says who its screens are for, in `layout.target` of `.ligeirinho.y
 | **Tables become cards on phones** through a design system component | a wide table doesn't fit; one component solves it for every screen |
 
 **Enforced by:** style lint (stylelint: forbids px `width` outside tokens, `@media` with non-token values, `:hover`
-as the only trigger); automatic gate checks (below); checklist for the rest.
+as the only trigger); automatic checks run on demand (below); checklist for the rest.
 
-## Gate checks (properties, not images)
+## Automatic checks (properties, not images)
 
 For **every scenario** of every view, Playwright opens the previewer at **390, 768 and 1280** (`preview.widths`; a
 mobile-only project: 360, 390 and 430, then the locked column at 1280), in light and dark,
@@ -34,8 +34,9 @@ and checks:
 4. every icon drawn as a glyph, not its name;
 5. no axe violations (accessibility), at 390.
 
-`make check` checks only the screens of the projects a change touches (a change to the theme or to a `libs/ui`
-component checks that component's own screens, not every screen using it); `make gate` and CI check them all.
+They run with the e2e, locally and on demand, never in a gate. `make e2e-changed` checks only the screens of the
+projects a change touches (a change to the theme or to a `libs/ui` component checks that component's own screens,
+not every screen using it); `make e2e` checks them all.
 
 A new screen gets these checks **just by having scenarios**: the test reads the previewer's scenario list, nobody
 has to write anything.
@@ -43,7 +44,8 @@ has to write anything.
 **Why:** image comparison is brittle and needs someone looking at it. Properties catch what actually breaks and
 run on their own.
 
-**Enforced by:** `e2e-kit` (a ligeirinho package) in the gate.
+**Enforced by:** `e2e-kit` (a ligeirinho package), run on demand (`make e2e-changed`) before a feature with screen
+changes closes.
 
 ## Mobile only
 
@@ -61,7 +63,7 @@ tablet or desktop layout, because there is none.
 | **Phone-first patterns**: lists, not tables; a bottom sheet or a full-screen dialog, not a side panel; one column of fields | they are what a phone can show; no "cards on phones" variant needed |
 | **The shell is locked by the template** (`LAYOUT_TARGET` in `apps/web/src/app/layout-target.ts`, the same as `layout.target`; `app-root` marked `data-ligeirinho-shell`) | one place locks every screen; the screens don't know about it |
 
-The gate checks every scenario at the phone widths (the five checks above), then **at 1280**, where the element
+The checks open every scenario at the phone widths (the five checks above), then **at 1280**, where the element
 marked `data-ligeirinho-shell` must be at most 480 px wide and centred, the five checks must still pass inside it,
 and **the column must be laid out exactly as on a 480 px phone** (same elements shown, same boxes): a viewport
 query or a `BreakpointObserver` anywhere inside shows up there. The responsive e2e also fails when `layout.target` and `LAYOUT_TARGET` disagree, and when a mobile-only project
@@ -70,5 +72,5 @@ lists a width wider than the column. The previewer shows only phone presets.
 Start a mobile-only project with `scripts/init.sh <dir> --layout mobile`. To switch an existing project, change
 `layout.target` and `preview.widths` in `.ligeirinho.yml` and `LAYOUT_TARGET` together.
 
-**Enforced by:** `e2e-kit` in the gate (phone widths, the locked column at 1280 and its layout against the phone,
-the two settings agreeing); checklist for the rest.
+**Enforced by:** `e2e-kit`, run on demand before a feature with screen changes closes (phone widths, the locked
+column at 1280 and its layout against the phone, the two settings agreeing); checklist for the rest.

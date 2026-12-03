@@ -1,6 +1,6 @@
 ---
 name: close
-description: Closes a ligeirinho feature - green gate, e2e for the journeys touched, review of the whole diff against the rules, feature note and updated area doc. Use once every build chunk is committed.
+description: Closes a ligeirinho feature - green gate, e2e for the journeys and screens touched (run locally, on demand), review of the whole diff against the rules, feature note and updated area doc. Use once every build chunk is committed.
 ---
 
 # Close
@@ -28,6 +28,10 @@ without the note.
    command, a new integration). No feature summary.
 5. Commit docs **in the same commit** as the rule change when possible; otherwise, in a `docs(area): …` commit
    right after.
-6. **Gate**: run `scripts/gate.sh` (machine lock and stamp). Red → fix, commit, run it again.
-7. With the gate green, run `scripts/state.sh --clear`.
-8. Tell the user in a few lines what was done and ask whether you can push. **Never push unless they ask.**
+6. **E2E**: no gate runs the e2e (they are slow and need the whole stack), so run them here, locally: the journeys
+   of the areas touched and the responsive checks of the screens touched, with `make e2e-changed` (a project without
+   it: `commands.e2e` in `.ligeirinho.yml`). Skip it only when the feature touches no journey and no screen. Red →
+   fix, commit, run it again.
+7. **Gate**: run `scripts/gate.sh` (machine lock and stamp). Red → fix, commit, run it again.
+8. With the gate and the e2e green, run `scripts/state.sh --clear`.
+9. Tell the user in a few lines what was done and ask whether you can push. **Never push unless they ask.**

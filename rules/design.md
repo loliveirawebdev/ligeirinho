@@ -108,7 +108,7 @@ and the keys are in [copy.md](copy.md), for every language. No text is written i
 | **Hover and press are Material's state layers;** never add your own hover colors, shadows or gradients to controls | a second hover system fights the first |
 | **Dark theme: depth from a lighter surface, not from shadows** | shadows disappear on dark backgrounds |
 | **Check both themes:** a screen that works in light is not proven in dark; the previewer shows both side by side | the second theme is where forgotten raw colors show up |
-| **Quiet is not faint:** muted text still passes contrast against its real background | low-contrast "elegant" gray fails real users (axe checks it in the gate) |
+| **Quiet is not faint:** muted text still passes contrast against its real background | low-contrast "elegant" gray fails real users (axe checks it in the responsive e2e) |
 
 ## Icons and imagery
 
@@ -184,7 +184,7 @@ Tailwind: if an app needs something the look doesn't give, it is a template chan
 | **Text with a fixed shape is masked** (tax ids, phone, postal code, dates, plates): `[uiMask]` on the `matInput`, a pattern from `MASKS` or the screen's own; the form keeps the characters typed, the field shows them formatted | a hint saying "numbers only" leaves the formatting to the user and the validation to luck |
 | **Input + direct action is `ui-input-group`:** when a button triggers the immediate action of a text field (add item, invite, subscribe), the field and the button are one attached block of one height. Never a text button inside the field (`matSuffix` holds only icon buttons such as clear or show password; the lint checks it) | a square field beside a loose pill button, or an action hidden inside the field, both read as unfinished |
 | **Field suggestions sit below the input:** when offering quick presets or suggestions (like Gmail's account creation suggestions), place compact pills (`text-label-small`) underneath the field with a label (*Sugestões:* / *Suggestions:*), leaving at least 8 px from the input border | preserves full-width input affordance and keeps shortcuts discoverable without crowding the row |
-| **The compact scale is the default** (theme.scss BASE): 14 px text, 36 px buttons, 48 px fields, 40 px drawer links. Controls keep Material's 48 px touch target; don't lower `density` itself, which removes it | M3's touch target; the gate checks at least 40 px |
+| **The compact scale is the default** (theme.scss BASE): 14 px text, 36 px buttons, 48 px fields, 40 px drawer links. Controls keep Material's 48 px touch target; don't lower `density` itself, which removes it | M3's touch target; the responsive e2e checks at least 40 px |
 | **Filters are chips** (`mat-chip-listbox`), toggles are `mat-slide-toggle`, a choice among a few is a chip set or radio group, among many a `mat-select` | the component tells the user how it behaves |
 | **Cards:** `mat-card appearance="outlined"` (the default), `raised` only over a busy surface, never `filled` (a gray block that reads as disabled). Actions go in `mat-card-actions`, a footer under a divider with the buttons at the end (the theme draws it) | one card look across the app; a filled card blends into the surface and its tone means nothing |
 | **Expansion panels** are one outlined block (the theme draws it: no shadows, the open panel stays in line); for long optional detail, one subject a panel | panels that float apart on open look like separate cards |
@@ -213,6 +213,6 @@ two icons of different weights, a gray hover on a blue button), that is the next
 3. Say in one line what the focal element is. If you can't, the screen isn't done.
 
 **Enforced by:** checklist in the `preview` stage (before the user sees the screen) and again at the close; axe in
-the gate catches contrast and missing labels; the lint keeps screens on the catalog (`no-raw-elements`,
+the responsive e2e (on demand, before the close) catches contrast and missing labels; the lint keeps screens on the catalog (`no-raw-elements`,
 `use-catalog`, `nav-list-in-nav`, `icon-aligns-with-text`, `no-suffix-button`, `known-icons`); `catalog.spec.ts`
 keeps every catalog component documented, previewable and testable.

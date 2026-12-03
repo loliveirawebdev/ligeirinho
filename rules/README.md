@@ -23,7 +23,7 @@ it can become a lint rule.
 4. [testing.md](testing.md) — test first, fakes, fixtures = scenarios
 5. [security.md](security.md) — zero trust, OWASP, auditing
 6. [scale.md](scale.md) — pagination, indexes, N+1, idempotency, queues
-7. [responsive.md](responsive.md) — mobile first (or mobile only), layout rules, gate checks
+7. [responsive.md](responsive.md) — mobile first (or mobile only), layout rules, automatic checks
 8. [design.md](design.md) — the catalog first; hierarchy, type, spacing, color, icons; the screen review
 9. [copy.md](copy.md) — formal register, structures for any language, glossary, copy keys and locales
 10. [rest-api.md](rest-api.md) — REST contract and the Spectral rules

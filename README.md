@@ -78,9 +78,9 @@ without that file aren't affected by the plugin.
 ## Status
 
 The rules, the plugin, the template and the packages are ready for review. A project created with `init.sh` passes
-`make check` (lint, types, unit, integration and e2e tests, responsive checks, API contract) in Docker. The hooks
-were tested with each agent's payload format, but only outside the real agents so far. The packages are published as
-[GitHub Release](https://github.com/loliveirawebdev/ligeirinho/releases) tarballs. Still missing: a pilot project.
+`make check` (lint, types, unit and integration tests, API contract) and `make e2e` (journeys and responsive checks,
+run on demand, never in a gate) in Docker. The hooks were tested with each agent's payload format, but only outside
+the real agents so far. The packages are published as [GitHub Release](https://github.com/loliveirawebdev/ligeirinho/releases) tarballs. Still missing: a pilot project.
 
 ## Credits
 

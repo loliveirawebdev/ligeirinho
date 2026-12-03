@@ -3,7 +3,8 @@
 #   affected     only what changed since origin/main (make check, local): never widens to a full run
 #   all          everything (make gate, CI)
 #   integration  integration tests only
-#   e2e          every e2e journey and responsive check (on demand)
+#   e2e          every e2e journey and responsive check: local and on demand only (make e2e), never in a gate
+#   e2e-changed  the e2e of what changed since origin/main only (make e2e-changed), on demand too
 set -euo pipefail
 
 mode="${1:-affected}"
@@ -73,12 +74,12 @@ run_integration_tests() {
   DATABASE_URL="$TEST_DATABASE_URL" nx $(scope_arguments) -t test-integration
 }
 
-# Which e2e specs an affected run picks (Playwright filters, relative to apps/e2e), from the touched projects:
+# Which e2e specs e2e-changed picks (Playwright filters, relative to apps/e2e), from the touched projects:
 #   - the journey of every touched area (libs/<area>/… → src/journeys/<area>.journey.spec.ts) and every journey
 #     spec that changed itself;
 #   - the responsive checks, only for the screens of the touched projects (LIGEIRINHO_PREVIEW_ENTRIES, read by
-#     @ligeirinho/e2e-kit). A change to the theme or a shared component checks only its own screens here; CI checks
-#     them all.
+#     @ligeirinho/e2e-kit). A change to the theme or a shared component checks only its own screens here; make e2e
+#     checks them all.
 e2e_filters=()
 choose_e2e_specs() {
   e2e_filters=()
@@ -185,14 +186,18 @@ case "$mode" in
     mode="all"
     run_e2e
     ;;
+  e2e-changed)
+    mode="affected"
+    run_e2e
+    ;;
+  # The e2e are slow and run against the whole stack: on demand only (make e2e), never part of a gate.
   affected | all)
     check_code
     run_integration_tests
     check_contract
-    run_e2e
     ;;
   *)
-    echo "usage: tools/check.sh [affected|all|integration|e2e]" >&2
+    echo "usage: tools/check.sh [affected|all|integration|e2e|e2e-changed]" >&2
     exit 2
     ;;
 esac

@@ -75,7 +75,7 @@ the same (the same elements shown, the same layout boxes, transforms ignored): a
 `checkColumnMatchesPhone(page, { url, maxWidth, waitUntilReady })` are the checks on their own.
 
 **Only what changed:** the `LIGEIRINHO_PREVIEW_ENTRIES` environment variable (entry ids, comma separated) wins over
-`entries`, so a gate can check only the screens a change touched without editing the spec; set but empty, nothing is
+`entries`, so a run can check only the screens a change touched without editing the spec; set but empty, nothing is
 checked. `ligeirinho-preview-registry --entries-in <dir>…` (from `@ligeirinho/previewer`) prints the ids for a set of
 folders.
 

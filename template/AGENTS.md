@@ -2,7 +2,7 @@
 
 This repo uses [ligeirinho](https://github.com/loliveirawebdev/ligeirinho). Follow its flow (FLOW.md) and rules
 (rules/). If your agent has no ligeirinho hooks, run `make test` before every commit and `make check` before you say
-a feature is done.
+a feature is done. The e2e never run in a gate: run them on demand (`make e2e-changed`, `make e2e`).
 
 Everything runs in Docker; the host only needs Docker and make. `make help` lists the commands.
 
@@ -12,8 +12,10 @@ Everything runs in Docker; the host only needs Docker and make. `make help` list
 | `make dev` | API on localhost:3000, web app on localhost:4200 |
 | `make preview` | web app; screens with scenarios at localhost:4200/__preview |
 | `make test` | lint, types and unit tests of what changed (before every commit) |
-| `make check` | the gate for what changed since origin/main, never more (local) |
-| `make gate` | the full gate in a fresh container (CI runs it, `.github/workflows/gate.yml`) |
+| `make check` | the gate for what changed since origin/main, never more (local), without e2e |
+| `make gate` | the full gate in a fresh container, without e2e (CI runs it, `.github/workflows/gate.yml`) |
+| `make e2e` | every e2e journey and responsive check (`apps/e2e`), local and on demand only |
+| `make e2e-changed` | the e2e journeys and responsive checks of what changed since origin/main, on demand |
 | `make seed` / `make bruno-env` | example data and test tokens for Bruno |
 
 ## Specific to this repo

@@ -79,6 +79,6 @@ cat <<NEXT
 Done. Next:
   cd $target_dir
   make up       # builds the toolbox, starts the databases, installs, migrates (first run takes a few minutes)
-  make check    # the gate: lint, types, tests, contract, e2e
+  make check    # the gate: lint, types, tests, contract (e2e on demand: make e2e-changed, make e2e)
   make dev      # API on localhost:3000, web app on localhost:4200
 NEXT

@@ -9,10 +9,10 @@ NX_CACHE_VOLUME := $(notdir $(patsubst %/.git,%,$(shell git rev-parse --path-for
 export NX_CACHE_VOLUME
 
 .DEFAULT_GOAL := help
-.PHONY: help up down install migrate dev preview test test-integration check gate e2e seed bruno-env shell
+.PHONY: help up down install migrate dev preview test test-integration check gate e2e e2e-changed seed bruno-env shell
 
 help: ## List the commands
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-17s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-17s %s\n", $$1, $$2}'
 
 .env:
 	@sed "s/^TOKEN_SECRET=.*/TOKEN_SECRET=$$(openssl rand -hex 32)/" .env.example > .env
@@ -45,7 +45,7 @@ test: ## Fast checks for what changed (runs before every commit)
 test-integration: ## Integration tests against the test database
 	$(EXEC) tools/check.sh integration
 
-check: ## Gate for what changed since main: lint, types, tests, contract, e2e of affected journeys
+check: ## Gate for what changed since main: lint, types, tests, contract (no e2e: make e2e)
 	$(EXEC) tools/check.sh affected
 
 gate: ## Full gate in a fresh container with the dev servers stopped (CI runs the same)
@@ -53,8 +53,11 @@ gate: ## Full gate in a fresh container with the dev servers stopped (CI runs th
 	$(COMPOSE) up -d --wait db-test
 	$(FRESH_TOOLBOX) tools/check.sh all; status=$$?; $(COMPOSE) up -d toolbox; exit $$status
 
-e2e: ## All e2e journeys and responsive checks
+e2e: ## All e2e journeys and responsive checks, on demand (no gate runs them)
 	$(EXEC) tools/check.sh e2e
+
+e2e-changed: ## The e2e journeys and responsive checks of what changed since main, on demand
+	$(EXEC) tools/check.sh e2e-changed
 
 seed: ## Fill the dev database with example data and write test tokens to .ligeirinho/seed.json
 	$(EXEC) pnpm exec tsx tools/seed.ts

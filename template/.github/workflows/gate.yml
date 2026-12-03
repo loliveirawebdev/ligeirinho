@@ -1,6 +1,7 @@
-# The full gate: everything, in a fresh container, on every push to main and every pull request. Locally
-# `make check` looks only at what changed; this is where the rest is caught (the e2e journeys of other areas,
-# every screen at every width, the whole git history for secrets).
+# The full gate in a fresh container, on every push to main and every pull request: lint, types, unit and
+# integration tests, build, API contract, copied code and the whole git history for secrets. Locally `make check`
+# looks only at what changed. The e2e (journeys and responsive checks) are slow and need the whole stack: they run
+# locally, on demand (`make e2e`, `make e2e-changed`), never here.
 name: gate
 
 on:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
@@ -25,10 +26,3 @@ jobs:
         run: make up
       - name: Full gate
         run: make gate
-      - name: Keep the e2e traces
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-traces
-          path: apps/e2e/test-results
-          if-no-files-found: ignore

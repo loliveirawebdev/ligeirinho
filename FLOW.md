@@ -27,8 +27,8 @@ If you can't tell a small change from a feature, ask the user in one sentence.
    the catalog lacks goes through the **`catalog`** skill first.
 4. **`build`** — chunk by chunk: test first → code → green tests → checklist on the diff → commit. Independent
    chunks can go to parallel sessions (`parallel`).
-5. **`close`** — green gate, e2e for the journeys touched, diff review against the rules, feature note, area doc
-   updated.
+5. **`close`** — green gate, the e2e of the journeys and screens touched (run locally, on demand: they are in no
+   gate), diff review against the rules, feature note, area doc updated.
 
 The stages chain together, but none is mandatory when it makes no sense (a back-end-only feature has no preview).
 Reuse what was already decided in the conversation and in the notes in `docs/features/`. **Any stage goes back to
