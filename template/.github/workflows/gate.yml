@@ -5,7 +5,8 @@
 #
 # The Nx cache and the pnpm store are kept between runs (compose.ci.yaml): a task whose inputs did not change is
 # replayed, so a push that touches a few projects checks those and what depends on them. The cache is keyed by the
-# lockfile, the Nx and toolbox configuration, and starts over when any of them changes.
+# lockfile, the Nx and toolbox configuration, and starts over when any of them changes. Nx only replays entries its
+# database knows (.nx/workspace-data), so the database is kept with them.
 name: gate
 
 on:
@@ -32,7 +33,9 @@ jobs:
       - name: Restore the Nx cache and the pnpm store
         uses: actions/cache/restore@v4
         with:
-          path: .ci-cache
+          path: |
+            .ci-cache
+            .nx/workspace-data
           key: gate-${{ hashFiles('pnpm-lock.yaml', 'nx.json', 'docker/toolbox.Dockerfile') }}-${{ github.sha }}
           restore-keys: gate-${{ hashFiles('pnpm-lock.yaml', 'nx.json', 'docker/toolbox.Dockerfile') }}-
       - name: Start the toolbox and databases, install, migrate
@@ -44,5 +47,7 @@ jobs:
         if: success()
         uses: actions/cache/save@v4
         with:
-          path: .ci-cache
+          path: |
+            .ci-cache
+            .nx/workspace-data
           key: gate-${{ hashFiles('pnpm-lock.yaml', 'nx.json', 'docker/toolbox.Dockerfile') }}-${{ github.sha }}
