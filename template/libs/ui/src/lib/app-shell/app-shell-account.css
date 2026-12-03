@@ -19,8 +19,11 @@ ui-app-shell .ui-shell-user-content {
   padding-inline: 6px;
 }
 
+/* A long name or email ends in an ellipsis instead of pushing the top bar (the account card does the same). */
 ui-app-shell .ui-shell-user-text {
   display: flex;
+  min-width: 0;
+  max-width: 16rem;
   flex-direction: column;
   align-items: flex-start;
   padding-inline-end: 10px;

@@ -161,9 +161,9 @@
             }
             @if (isWide()) {
               <span class="ui-shell-user-text">
-                <span class="text-label-large" aria-hidden="true">{{ person.name }}</span>
+                <span class="text-label-large max-w-full truncate" aria-hidden="true">{{ person.name }}</span>
                 @if (person.detail) {
-                  <span class="text-body-small text-on-surface-variant">{{ person.detail }}</span>
+                  <span class="text-body-small text-on-surface-variant max-w-full truncate">{{ person.detail }}</span>
                 }
               </span>
             }
@@ -199,9 +199,9 @@
                 <span class="ui-shell-avatar ui-account-avatar text-title-large" aria-hidden="true">{{ initials() }}</span>
               }
               <div class="min-w-0">
-                <p class="text-title-large break-words">{{ person.name }}</p>
+                <p class="text-title-large truncate" [attr.title]="person.name">{{ person.name }}</p>
                 @if (person.detail) {
-                  <p class="text-body-medium text-on-surface-variant break-words">{{ person.detail }}</p>
+                  <p class="text-body-medium text-on-surface-variant truncate" [attr.title]="person.detail">{{ person.detail }}</p>
                 }
               </div>
             </div>

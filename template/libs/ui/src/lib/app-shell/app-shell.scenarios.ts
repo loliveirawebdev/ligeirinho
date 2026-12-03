@@ -74,6 +74,17 @@ export const appShellScenarios = defineScenarios({
     backOffice,
     flat: { ...backOffice, navigation: [{ items: SAMPLE_NAVIGATION.flatMap((section) => section.items) }] },
     longProductName: { ...backOffice, productName: 'Northwind Partner Operations' },
+    /** A long name and email end in an ellipsis, in the top bar and in the account card. */
+    longAccount: {
+      ...backOffice,
+      user: {
+        name: 'Maria Fernanda Albuquerque de Souza',
+        detail: 'maria.fernanda.albuquerque.souza@northwind-partners.example',
+        label: 'Account: Maria Fernanda Albuquerque de Souza',
+        closeLabel: 'Close',
+        menu: [{ id: 'sign-out', icon: 'logout', label: 'Sign out' }],
+      },
+    },
     noNotifications: { ...backOffice, actions: [{ id: 'notifications', icon: 'notifications', label: 'Notifications' }] },
     signedOut: { ...signedOut, actions: [] },
     /** The drawer folds to a rail of icons from the button at the start of the top bar (wide screens). */
