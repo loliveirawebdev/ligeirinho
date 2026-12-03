@@ -10,7 +10,8 @@ export interface PageBackLink {
 
 /**
  * The top of every page: the title (the page's one `<h1>`), an optional line under it, an optional link back to the
- * parent page, and the page's actions (`uiPageActions`) under the title, at its start, on every screen size.
+ * parent page, and the page's actions (`uiPageActions`): under the title on a phone (under @2xl), at the end of its
+ * row from @2xl. A light divider (outline-variant) closes it.
  */
 @Component({
   selector: 'ui-page-header',
