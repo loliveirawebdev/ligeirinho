@@ -18,7 +18,7 @@
 | `session-start.sh` | `SessionStart` | loads the flow; says which feature and stage are in progress |
 | `before-commit.sh` | `PreToolUse` on the shell with `git commit` | runs `commands.test`; blocks the commit if it fails (reports exit 137 as memory) |
 | `pure-view.sh` | `PreToolUse` on file edits to `*.view.ts` | blocks `inject()` and constructors with dependencies |
-| `stop.sh` | `Stop` | with the feature in `close`, the turn can't end without a green gate and a green e2e run on the current commit, a clean tree and the feature note |
+| `stop.sh` | `Stop` | with the feature in `close`, the turn can't end without a green gate on the current commit, a clean tree and the feature note (never the e2e) |
 
 ## Scripts the agent calls
 

@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Stop: while a feature is in the close stage, the agent can't end its turn without
 #   1. a green gate on the current commit, with a clean tree;
-#   2. a green e2e run on the current commit (gate.sh e2e), when the project has an e2e command; a run that selects
-#      nothing (the feature touched no journey and no screen) stamps too;
-#   3. the feature note in docs/features/.
+#   2. the feature note in docs/features/.
+# The e2e are never required here: they run only when the user asks for them (gate.sh e2e).
 # In any other stage it stays out of the way (the agent must stop to ask questions in clarify, plan, etc.).
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
@@ -21,12 +20,6 @@ current_commit="$(git rev-parse HEAD 2>/dev/null || echo no-commit)"
 gate_stamp="$(state_dir)/gate-green"
 if [ ! -f "$gate_stamp" ] || [ "$(cat "$gate_stamp")" != "$current_commit" ]; then
   pending+=("the gate is not green on the current commit: run $LIGEIRINHO_PLUGIN_ROOT/scripts/gate.sh")
-fi
-if [ -n "$(read_config commands.e2e_changed)$(read_config commands.e2e)" ]; then
-  e2e_stamp="$(state_dir)/e2e-green"
-  if [ ! -f "$e2e_stamp" ] || [ "$(cat "$e2e_stamp")" != "$current_commit" ]; then
-    pending+=("the e2e are not green on the current commit: run $LIGEIRINHO_PLUGIN_ROOT/scripts/gate.sh e2e")
-  fi
 fi
 if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
   pending+=("there are uncommitted changes")

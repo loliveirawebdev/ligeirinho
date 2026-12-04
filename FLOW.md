@@ -27,8 +27,8 @@ If you can't tell a small change from a feature, ask the user in one sentence.
    the catalog lacks goes through the **`catalog`** skill first.
 4. **`build`** — chunk by chunk: test first → code → green tests → checklist on the diff → commit. Independent
    chunks can go to parallel sessions (`parallel`).
-5. **`close`** — green gate and green e2e of the journeys and screens touched (`gate.sh e2e`, run locally: they
-   are in no gate), diff review against the rules, feature note, area doc updated.
+5. **`close`** — green gate, diff review against the rules, feature note, area doc updated. The e2e run only when
+   the user asks (`gate.sh e2e`): no stage and no hook runs them.
 
 The stages chain together, but none is mandatory when it makes no sense (a back-end-only feature has no preview).
 Reuse what was already decided in the conversation and in the notes in `docs/features/`. **Any stage goes back to
@@ -43,7 +43,7 @@ are yours to decide; explain them in the plan. **Never push unless the user asks
 
 - Before every `git commit`, the project's fast tests run; if they fail, the commit is blocked.
 - Writing `inject(` or a constructor with dependencies in a `*.view.ts` file is blocked (views are pure).
-- With a feature in the close stage, the turn can't end without a green gate and a green e2e run
-  (`gate.sh e2e`) on the current commit and the feature note.
+- With a feature in the close stage, the turn can't end without a green gate on the current commit and the feature
+  note.
 
 If your agent has no hooks, apply these three checks yourself.

@@ -1,12 +1,12 @@
 ---
 name: close
-description: Closes a ligeirinho feature - green gate, e2e for the journeys and screens touched (run locally, on demand), review of the whole diff against the rules, feature note and updated area doc. Use once every build chunk is committed.
+description: Closes a ligeirinho feature - green gate, review of the whole diff against the rules, feature note and updated area doc. The e2e run only when the user asks. Use once every build chunk is committed.
 ---
 
 # Close
 
-The stop hook won't let the turn end while the feature is in `close` without a green gate and a green e2e run on the
-current commit and without the note.
+The stop hook won't let the turn end while the feature is in `close` without a green gate on the current commit and
+without the note. It never asks for the e2e.
 
 ## Steps
 
@@ -28,11 +28,11 @@ current commit and without the note.
    command, a new integration). No feature summary.
 5. Commit docs **in the same commit** as the rule change when possible; otherwise, in a `docs(area): …` commit
    right after.
-6. **E2E**: no gate runs the e2e (they are slow and need the whole stack), so run them here, locally: the journeys
-   of the areas touched and the responsive checks of the screens touched, with `scripts/gate.sh e2e` (machine lock
-   and stamp; it runs `commands.e2e_changed`, or `commands.e2e` without it). When the feature touches no journey and
-   no screen, `make e2e-changed` selects nothing, passes and still stamps. Red → fix, commit, run it again.
-7. **Gate**: run `scripts/gate.sh` (machine lock and stamp). Red → fix, commit, run it again. A commit after
-   either run means running both again: the stamps are per commit.
-8. With the gate and the e2e green, run `scripts/state.sh --clear`.
-9. Tell the user in a few lines what was done and ask whether you can push. **Never push unless they ask.**
+6. **E2E**: don't run them. They are slow and need the whole stack, so they run **only when the user asks**
+   (`scripts/gate.sh e2e`, which runs `commands.e2e_changed` under the machine lock). Write or update the e2e of the
+   journeys touched, and tell the user they were not run.
+7. **Gate**: run `scripts/gate.sh` (machine lock and stamp). Red → fix, commit, run it again. A commit after the run
+   means running it again: the stamp is per commit.
+8. With the gate green, run `scripts/state.sh --clear`.
+9. Tell the user in a few lines what was done, that the e2e were not run (`make e2e-changed` when they want), and ask
+   whether you can push. **Never push unless they ask.**

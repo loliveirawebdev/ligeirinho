@@ -64,4 +64,5 @@ edit tools aren't documented, so the pure-view hook looks for a `.view.ts` path 
 ## Any other agent
 
 Point it at [FLOW.md](../FLOW.md) and [rules/](../rules/) from the project's `AGENTS.md`. Without hooks, the agent
-runs `commands.test` before each commit and `scripts/gate.sh e2e` and `scripts/gate.sh` at the close by itself.
+runs `commands.test` before each commit and `scripts/gate.sh` at the close by itself (the e2e only when the user
+asks).

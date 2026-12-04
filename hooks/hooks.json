@@ -1,5 +1,5 @@
 {
-  "description": "Ligeirinho (Claude Code and Codex): loads the flow, runs tests before commits, keeps views pure, and requires a green gate, a green e2e run and a feature note to close. Only acts in repositories with .ligeirinho.yml.",
+  "description": "Ligeirinho (Claude Code and Codex): loads the flow, runs tests before commits, keeps views pure, and requires a green gate and a feature note to close (never the e2e). Only acts in repositories with .ligeirinho.yml.",
   "hooks": {
     "SessionStart": [
       { "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/session-start.sh\"", "timeout": 10 } ] }
