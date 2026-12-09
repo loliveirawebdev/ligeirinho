@@ -27,7 +27,7 @@ import { hostIsAtLeast } from '../space-width';
 export interface DataTableColumn {
   readonly key: string;
   readonly label: string;
-  /** Numbers and dates that are compared line up at the end. */
+  /** Every column lines up at the start, numbers and dates too (rules/design.md); `end` only when the user asks. */
   readonly align?: 'start' | 'end';
   /**
    * Makes the column sortable on wide screens, its header a button: what the button does, read by screen readers

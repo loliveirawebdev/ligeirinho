@@ -72,7 +72,7 @@ export const MEMBER_COLUMNS: readonly DataTableColumn[] = [
   { key: 'email', label: 'Email' },
   { key: 'role', label: 'Role' },
   { key: 'status', label: 'Status' },
-  { key: 'lastActive', label: 'Last active', align: 'end' },
+  { key: 'lastActive', label: 'Last active' },
 ];
 
 function member(id: string, cells: Readonly<Record<string, string>>): DataTableRow {

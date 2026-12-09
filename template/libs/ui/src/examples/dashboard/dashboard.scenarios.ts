@@ -54,8 +54,8 @@ const dashboard: DashboardExampleModel = {
     { key: 'client', label: 'Client' },
     { key: 'plan', label: 'Plan' },
     { key: 'status', label: 'Status' },
-    { key: 'amount', label: 'Amount', align: 'end' },
-    { key: 'date', label: 'Date', align: 'end' },
+    { key: 'amount', label: 'Amount' },
+    { key: 'date', label: 'Date' },
   ],
   rows: [
     order('1042', ['Contoso', 'Business', 'Paid', 'R$ 1.490', 'Nov 30']),
