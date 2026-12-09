@@ -1,0 +1,10 @@
+/* The sheet's surface: square against the screen's end, rounded on its open side (Material 3 modal side sheet). */
+.ui-side-sheet-panel .mat-mdc-dialog-surface {
+  border-radius: var(--mat-sys-corner-large) 0 0 var(--mat-sys-corner-large);
+  overflow: hidden;
+}
+
+.ui-side-sheet-panel .mat-mdc-dialog-container {
+  --mat-dialog-container-max-width: 100vw;
+  --mat-dialog-container-small-max-width: 100vw;
+}

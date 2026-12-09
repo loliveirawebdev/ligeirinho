@@ -6,8 +6,9 @@
       <span data-label>{{ link.label }}</span>
     </a>
   }
-  <!-- On a phone (under @2xl) the actions go under the title, at its start; from @2xl, at the end of its row. -->
-  <div class="flex flex-col items-start gap-4 @2xl:flex-row">
+  <!-- On a phone (under @2xl) the actions go under the title, at its start; from @2xl, at the end of its row,
+       centered on the title block (title and supporting text). -->
+  <div class="flex flex-col items-start gap-4 @2xl:flex-row @2xl:items-center">
     <div class="min-w-0 @2xl:flex-1">
       <h1 class="text-headline-medium break-words">{{ title() }}</h1>
       @if (supportingText()) {

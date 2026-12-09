@@ -1,0 +1,32 @@
+<input #picker class="sr-only" type="file" tabindex="-1" aria-hidden="true" [accept]="accept()" (change)="pick($event)" />
+
+@if (image(); as src) {
+  <button type="button" class="ui-profile-circle" [attr.aria-label]="viewLabel()" (click)="open()">
+    <img class="h-full w-full object-cover" [src]="src" alt="" />
+  </button>
+} @else {
+  <button type="button" class="ui-profile-circle ui-profile-initials" [attr.aria-label]="editLabel()" [disabled]="busy()" (click)="picker.click()">
+    {{ initials() }}
+  </button>
+}
+
+@if (busy()) {
+  <span class="ui-profile-busy" aria-hidden="true"><mat-progress-spinner mode="indeterminate" diameter="32" /></span>
+} @else {
+  <button
+    matMiniFab
+    type="button"
+    class="ui-profile-edit"
+    [attr.aria-label]="editLabel()"
+    [matTooltip]="editLabel()"
+    (click)="picker.click()"
+  >
+    <mat-icon aria-hidden="true">edit</mat-icon>
+  </button>
+}
+
+<ng-template #large>
+  <ui-dialog [title]="viewLabel()" [closeLabel]="closeLabel()">
+    <img class="mx-auto block max-h-[70vh] max-w-full rounded-lg object-contain" [src]="image()" [alt]="name()" />
+  </ui-dialog>
+</ng-template>

@@ -1,7 +1,9 @@
 <mat-action-list [attr.aria-label]="label()">
   @for (item of items(); track item.id) {
     <button mat-list-item type="button" (click)="itemOpened.emit(item.id)">
-      @if (item.icon) {
+      @if (item.avatar; as avatar) {
+        <ui-avatar matListItemAvatar decorative size="large" [name]="avatar.name" [image]="avatar.image" />
+      } @else if (item.icon) {
         <mat-icon matListItemIcon aria-hidden="true">{{ item.icon }}</mat-icon>
       }
       <!--

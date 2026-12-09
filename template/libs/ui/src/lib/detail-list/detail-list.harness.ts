@@ -6,7 +6,8 @@ export class DetailListHarness extends ComponentHarness {
   static readonly hostSelector = 'ui-detail-list';
 
   private readonly labels = this.locatorForAll('dt');
-  private readonly values = this.locatorForAll('dd');
+  /** The value's own text, without the copy and link buttons beside it. */
+  private readonly values = this.locatorForAll('dd .ui-detail-value');
 
   async getItems(): Promise<DetailItem[]> {
     const [labels, values] = await Promise.all([this.labels(), this.values()]);

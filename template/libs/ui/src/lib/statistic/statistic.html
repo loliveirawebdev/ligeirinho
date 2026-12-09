@@ -1,5 +1,11 @@
 <p class="text-body-medium truncate text-on-surface-variant">{{ label() }}</p>
-<p class="ui-statistic-value text-headline-medium mt-1 truncate tabular-nums">{{ value() }}</p>
+@if (loading()) {
+  <p class="ui-statistic-value text-headline-medium mt-1 flex items-center motion-safe:animate-pulse" aria-hidden="true">
+    <span class="block h-7 w-28 max-w-full rounded-sm bg-surface-container-highest"></span>
+  </p>
+} @else {
+  <p class="ui-statistic-value text-headline-medium mt-1 truncate tabular-nums">{{ value() }}</p>
+}
 @if (change(); as moved) {
   <p class="text-body-small mt-1 flex items-center gap-1 text-on-surface-variant">
     <span

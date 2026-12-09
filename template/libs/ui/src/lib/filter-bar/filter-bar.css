@@ -10,11 +10,29 @@
   margin-block: 0 8px;
 }
 
-/* Light filters: a chip per filter, the field's height so the row reads as one bar. */
+/*
+ * Light filters: a chip per filter, the field's height so the row reads as one bar. On their own row (phones, or
+ * `below`) they split it evenly; beside the search, from md, each takes the same fixed width and the search the rest.
+ */
 .ui-light-filters {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
+}
+
+.ui-light-filters .ui-light-chip {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .ui-filter-bar-beside .ui-light-filters {
+    flex: none;
+  }
+
+  .ui-filter-bar-beside .ui-light-filters .ui-light-chip {
+    flex: none;
+    width: 12rem;
+  }
 }
 
 /* Material 3's filter chip: outlined at rest; once set, filled with the secondary container and no outline. */
@@ -46,7 +64,9 @@
 }
 
 .ui-light-open {
+  flex: 1;
   min-width: 0;
+  justify-content: space-between;
   gap: 2px;
   padding-inline: 12px 6px;
 }
@@ -76,7 +96,6 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  max-width: 280px;
 }
 
 .ui-light-chip mat-icon {

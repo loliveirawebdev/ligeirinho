@@ -1,0 +1,63 @@
+.ui-profile-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ui-profile-size);
+  height: var(--ui-profile-size);
+  /* A native button's padding would shrink the picture and leave a ring around it. */
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9999px;
+  /* The hairline over the picture, so a light logo still has an edge. */
+  outline: 1px solid var(--mat-sys-outline-variant);
+  outline-offset: -1px;
+  background: var(--mat-sys-surface-container-high);
+  appearance: none;
+  cursor: pointer;
+}
+
+.ui-profile-circle img {
+  display: block;
+}
+
+.ui-profile-circle:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+.ui-profile-initials {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-headline-small);
+}
+
+/* The pencil sits on the circle's lower end edge, as on a social profile; it shows on hover or focus. */
+.ui-profile-edit {
+  position: absolute;
+  inset-inline-end: -4px;
+  bottom: -4px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+:host:hover .ui-profile-edit,
+:host:focus-within .ui-profile-edit {
+  opacity: 1;
+}
+
+/* No hover on a touch screen: the pencil is always there. */
+@media (hover: none) {
+  .ui-profile-edit {
+    opacity: 1;
+  }
+}
+
+.ui-profile-busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--mat-sys-surface) 70%, transparent);
+}

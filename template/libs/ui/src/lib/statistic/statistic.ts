@@ -20,7 +20,7 @@ export interface StatisticChange {
   imports: [MatIconModule],
   templateUrl: './statistic.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block min-w-0' },
+  host: { class: 'block min-w-0', '[attr.aria-busy]': 'loading() || null' },
 })
 export class Statistic {
   readonly label = input.required<string>();
@@ -28,4 +28,6 @@ export class Statistic {
   readonly change = input<StatisticChange>();
   /** A line under it: the period, what is counted. */
   readonly supportingText = input('');
+  /** The number is on its way: a gray bar of the value's height stands in for it, so nothing jumps when it comes. */
+  readonly loading = input(false);
 }
