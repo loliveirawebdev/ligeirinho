@@ -195,7 +195,7 @@ class DataTablePreview {
 }
 
 export const dataTableScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Data table',
   component: DataTablePreview,
   scenarios: {

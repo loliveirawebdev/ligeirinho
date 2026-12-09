@@ -126,7 +126,7 @@ const invite: FormDialogPreviewModel = {
 };
 
 export const formDialogScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Form dialog',
   component: FormDialogPreview,
   scenarios: {

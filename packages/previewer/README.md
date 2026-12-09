@@ -6,11 +6,12 @@ A dev-only route, `/__preview`, that renders the app's **real** view components 
 The page works like a browser's device mode: **one scenario at a time** in a frame with rulers, which you resize by
 dragging its right edge, bottom edge or corner (arrow keys on a focused edge: ±10 px, ±50 with Shift).
 
-- **Sidebar:** a tree of flows → screens → scenarios (Angular Aria's tree), collapsed by default except the path
+- **Sidebar:** a tree that mirrors the app's navigation, as deep as it goes (app › section › item › screen ›
+  subscreen… › scenarios; Angular Aria's tree), in the menu's order, collapsed by default except the path
   to the open scenario; the groups you open are remembered in the browser, with expand all / collapse all. Keys:
   ↑/↓ move, → opens, ← closes, Enter opens the scenario. The filter opens every match, highlights it, Enter
   opens the first one and Escape clears it.
-- **⌘K / Ctrl+K:** jump to any scenario by typing parts of its flow, screen and name (`task err`).
+- **⌘K / Ctrl+K:** jump to any scenario by typing parts of its path, screen and name (`task err`).
 - **Toolbar:** device presets (phones, tablets, laptop, desktop), width × height, rotate, zoom (fit or a fixed
   scale), dark theme, run steps on or off, replay, open the scenario alone in a tab.
 - **Rulers:** px marks and the breakpoints (`sm` 640 … `2xl` 1536); click one to set the width.
@@ -30,8 +31,8 @@ import { TaskListView } from './task-list.view';
 import type { TaskListViewModel } from './task-list.view-model';
 
 export const taskListScenarios = defineScenarios<TaskListViewModel>({
-  flow: 'Tasks',          // groups entries in the sidebar
-  title: 'Task list',     // entry id: 'task-list'
+  path: ['Web', 'Work'],   // where the screen lives in the navigation: app › section (› item › screen…)
+  title: 'Task list',      // the screen's name there; entry id: 'task-list'
   component: TaskListView, // must have `readonly model = input.required<TaskListViewModel>()`
   scenarios: { empty: {...}, full: {...}, error: {...} },
 });
@@ -39,16 +40,29 @@ export const taskListScenarios = defineScenarios<TaskListViewModel>({
 
 ```ts
 // preview.routes.ts: loaded only when /__preview opens, so the scenarios stay out of the app's bundle
-import { previewRoutes } from '@ligeirinho/previewer';
+import { previewRoutes, type PreviewNavigation } from '@ligeirinho/previewer';
 import { scenarioRegistry } from './preview.registry';
 
-export default previewRoutes(scenarioRegistry);
+// The app's navigation, from its real menu: the tree keeps its order at every level.
+export const navigation: PreviewNavigation = [{ label: 'Web', children: [{ label: 'Work', children: ['Task list'] }] }];
+
+export default previewRoutes(scenarioRegistry, { navigation });
 
 // app.routes.ts
 export const routes: Routes = [
   ...(isDevMode() ? [{ path: '__preview', loadChildren: () => import('./preview.routes') }] : []),
 ];
 ```
+
+### The tree mirrors the navigation
+
+`path` has as many steps as the navigation: the screen a menu item opens sits under the item's section, titled
+like the item (`['Back office', 'Marketing']` + `'Funnels'`); its detail under it (`['Back office', 'Marketing',
+'Funnels']` + `'Funnel'`); the detail's dialog under the detail. A node can be a screen with scenarios and hold
+more screens. `navigation` (`string | { label, children }`, any depth) orders every level; what it doesn't list
+keeps the registry's order after what it does. `offNavigation(registry, navigation)` lists the entries whose path
+leaves the menu while it has that level (empty when the tree mirrors it): keep it empty in a test. Under a menu
+item with no `children`, any screens can follow.
 
 `previewRoutes(registry, { layout: 'mobile' })` shows only phones (`MOBILE_PREVIEW_VIEWPORTS`, and the phone widths
 plus the 480 px column on the ruler), for a project with `layout.target: mobile`.
@@ -65,7 +79,7 @@ workbench lists each `step`:
 
 ```ts
 export const taskListScenarios = defineScenarios<TaskListViewModel, 'empty' | 'full' | 'confirmDelete'>({
-  flow: 'Tasks',
+  path: ['Web', 'Work'],
   title: 'Task list',
   component: TaskListView,
   scenarios: { empty, full, confirmDelete: full },
@@ -96,7 +110,7 @@ from `component`), or pass the names: `defineScenarios<TaskListViewModel, 'empty
 | `/__preview?entry=task-list&scenario=full&w=390&h=844&theme=dark&zoom=fit&play=1` | the workbench (every parameter optional) |
 | `/__preview/render/:entryId/:scenarioName?theme=light\|dark&play=0` | one scenario, full page, no previewer chrome; toggles the `dark` class on `<html>`; runs the play unless `play=0`; logs outputs as `[preview] <outputName>` |
 
-The workbench publishes `window.__ligeirinhoPreview = { entries: [{ id, flow, title, scenarios }], basePath }`,
+The workbench publishes `window.__ligeirinhoPreview = { entries: [{ id, path, title, scenarios }], basePath }`,
 which `@ligeirinho/e2e-kit` reads to check every scenario. The render page sets `data-ligeirinho-preview` on
 `<html>` once it is done: `rendered` (after the play, if any), `not-found`, or `play-failed` with the message in
 `data-ligeirinho-preview-error`. Inside the workbench's frame it also posts the steps and outputs to the workbench.

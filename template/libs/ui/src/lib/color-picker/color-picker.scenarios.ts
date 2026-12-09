@@ -53,7 +53,7 @@ const labelColor: ColorPickerPreviewModel = {
 };
 
 export const colorPickerScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Color picker',
   component: ColorPickerPreview,
   scenarios: {

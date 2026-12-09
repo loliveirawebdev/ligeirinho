@@ -46,7 +46,7 @@ class ConfirmDialogPreview {
 }
 
 export const confirmDialogScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Confirm dialog',
   component: ConfirmDialogPreview,
   scenarios: {

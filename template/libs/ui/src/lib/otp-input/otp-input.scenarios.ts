@@ -42,7 +42,7 @@ class OtpInputPreview {
 const signIn: OtpInputPreviewModel = { label: 'Verification code', value: '' };
 
 export const otpInputScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'OTP input',
   component: OtpInputPreview,
   scenarios: {

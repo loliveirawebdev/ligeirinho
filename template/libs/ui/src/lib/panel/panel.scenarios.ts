@@ -73,7 +73,7 @@ class PanelPreview {
 }
 
 export const panelScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Panel',
   component: PanelPreview,
   scenarios: {

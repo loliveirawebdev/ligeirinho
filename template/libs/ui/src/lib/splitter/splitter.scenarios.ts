@@ -61,7 +61,7 @@ const clients: SplitterPreviewModel = {
 };
 
 export const splitterScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Splitter',
   component: SplitterPreview,
   scenarios: {

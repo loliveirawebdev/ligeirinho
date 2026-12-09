@@ -115,7 +115,7 @@ const base: FileUploadPreviewModel = {
 };
 
 export const fileUploadScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'File upload',
   component: FileUploadPreview,
   scenarios: {

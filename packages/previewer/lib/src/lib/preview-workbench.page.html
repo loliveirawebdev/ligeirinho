@@ -27,7 +27,7 @@
       @if (tree().length > 0) {
         <ligeirinho-preview-scenario-tree
           [entries]="entries"
-          [flows]="tree()"
+          [nodes]="tree()"
           [selection]="selection()"
           [searching]="searching()"
           (chosen)="select($event)"

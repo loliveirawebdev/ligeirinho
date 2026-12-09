@@ -14,7 +14,7 @@ design no tablet or desktop layout and follow rules/responsive.md "Mobile only".
 
 ## Steps
 
-1. **Start from the catalog.** Read `libs/ui/README.md` and open the closest screen pattern in the previewer (flows
+1. **Start from the catalog.** Read `libs/ui/README.md` and open the closest screen pattern in the previewer (roots
    *Catalog* and *Screen patterns*). The screen is a composition of those components. If one is missing or almost
    fits, stop and use the `catalog` skill first; never build it inside the screen.
 2. **Copy first.** Write the approved copy table into the area's `*.copy.ts` (`defineCopy({ en: {...} })`, every
@@ -28,8 +28,11 @@ design no tablet or desktop layout and follow rules/responsive.md "Mobile only".
    (`@app/ui/testing`).
 5. Register the scenarios in the previewer: the project's `/__preview` route is
    [`@ligeirinho/previewer`](https://github.com/loliveirawebdev/ligeirinho/tree/main/packages/previewer). Export
-   them with `defineScenarios({ flow, title, component, scenarios })` (`flow` is the feature's flow; a state the
-   view keeps to itself, like a dialog it opens, gets a `play` for that scenario, see the README), then
+   them with `defineScenarios({ path, title, component, scenarios })`: `path` is where the screen lives in the
+   app's navigation, from the app down to the screen that opens it, and `title` the screen's name there
+   (rules/mvvm.md, "The previewer mirrors the navigation"); a new menu item goes in the `navigation` given to
+   `previewRoutes`. A state the view keeps to itself, like a dialog it opens, gets a `play` for that scenario (see
+   the README). Then
    regenerate the registry: `pnpm exec ligeirinho-preview-registry --root libs --out
    apps/web/src/app/preview.registry.ts`. Never write a previewer of your own: if the project doesn't have the
    package, install it from ligeirinho's GitHub Releases and wire `previewRoutes(scenarioRegistry)` as its README

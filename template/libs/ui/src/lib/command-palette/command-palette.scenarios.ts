@@ -59,7 +59,7 @@ const base: CommandPalettePreviewModel = {
 };
 
 export const commandPaletteScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Command palette',
   component: CommandPalettePreview,
   scenarios: {

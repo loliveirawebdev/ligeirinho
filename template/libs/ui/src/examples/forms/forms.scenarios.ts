@@ -85,7 +85,7 @@ const forms: FormsExampleModel = {
 };
 
 export const formsScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Form controls',
   component: FormsExample,
   scenarios: { all: forms },

@@ -37,7 +37,7 @@ class CheckCardsPreview {
 }
 
 export const checkCardsScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Check cards',
   component: CheckCardsPreview,
   scenarios: {

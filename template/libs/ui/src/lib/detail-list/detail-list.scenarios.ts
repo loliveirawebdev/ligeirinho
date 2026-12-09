@@ -13,7 +13,7 @@ class DetailListPreview {
 }
 
 export const detailListScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Detail list',
   component: DetailListPreview,
   scenarios: {

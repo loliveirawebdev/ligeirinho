@@ -78,7 +78,7 @@ const labels: TreeSelectLabels = { search: 'Search departments', noMatches: 'No 
 const departments: TreeSelectPreviewModel = { label: 'Departments', labels, options: DEPARTMENTS, value: ['frontend', 'payroll'], multiple: true };
 
 export const treeSelectScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Tree select',
   component: TreeSelectPreview,
   scenarios: {

@@ -29,7 +29,7 @@ class EmptyStatePreview {
 }
 
 export const emptyStateScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Empty state',
   component: EmptyStatePreview,
   scenarios: {

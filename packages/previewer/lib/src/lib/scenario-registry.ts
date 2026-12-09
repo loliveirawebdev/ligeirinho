@@ -27,7 +27,7 @@ export class DuplicatePreviewEntryId extends Error {
 
   constructor(readonly entryId: string) {
     super(
-      `Two preview entries share the id "${entryId}" (the id is the title in kebab case, whatever the flow). ` +
+      `Two preview entries share the id "${entryId}" (the id is the title in kebab case, whatever the path). ` +
         'Give them different titles.',
     );
   }
@@ -45,7 +45,7 @@ export interface ResolvedScenario {
 /** The serializable description the workbench page publishes on `window.__ligeirinhoPreview`. */
 export interface PreviewEntrySummary {
   readonly id: string;
-  readonly flow: string;
+  readonly path: readonly string[];
   readonly title: string;
   readonly scenarios: readonly string[];
 }
@@ -88,14 +88,10 @@ export function isPreviewNotFound(error: unknown): error is PreviewNotFound {
 export function summarizeEntries(registry: ScenarioRegistry): PreviewEntrySummary[] {
   return registry.map((entry) => ({
     id: entry.id,
-    flow: entry.flow,
+    path: [...entry.path],
     title: entry.title,
     scenarios: Object.keys(entry.scenarios),
   }));
-}
-
-export function listFlows(registry: ScenarioRegistry): string[] {
-  return [...new Set(registry.map((entry) => entry.flow))];
 }
 
 export interface RenderPathOptions {

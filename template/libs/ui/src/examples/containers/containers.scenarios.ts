@@ -75,7 +75,7 @@ const containers: ContainersExampleModel = {
 };
 
 export const containersScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Containers and lists',
   component: ContainersExample,
   scenarios: { all: containers },

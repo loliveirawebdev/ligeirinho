@@ -46,7 +46,7 @@ const buttons: ButtonsExampleModel = {
 };
 
 export const buttonsScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Buttons',
   component: ButtonsExample,
   scenarios: {

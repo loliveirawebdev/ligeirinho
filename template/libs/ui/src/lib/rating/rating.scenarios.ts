@@ -42,7 +42,7 @@ class RatingPreview {
 const review: RatingPreviewModel = { label: 'Rating', one: '{count} star', other: '{count} stars', value: 0 };
 
 export const ratingScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Rating',
   component: RatingPreview,
   scenarios: {

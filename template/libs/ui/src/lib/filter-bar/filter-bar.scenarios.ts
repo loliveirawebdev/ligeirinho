@@ -97,7 +97,7 @@ const members: FilterBarPreviewModel = {
 };
 
 export const filterBarScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Filter bar',
   component: FilterBarPreview,
   scenarios: {

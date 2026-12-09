@@ -25,7 +25,7 @@ const email: SignInExampleModel = {
 const code: SignInExampleModel = { ...email, step: 'code', email: 'ana.souza@northwind.example' };
 
 export const signInScenarios = defineScenarios({
-  flow: 'Screen patterns',
+  path: ['Screen patterns'],
   title: 'Sign-in pattern',
   component: SignInExample,
   scenarios: {

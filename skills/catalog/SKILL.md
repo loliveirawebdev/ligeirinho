@@ -21,13 +21,13 @@ first, and the screen uses it.
 1. **The component** in `libs/ui/src/lib/<name>/<name>.ts` + `.html` (selector `ui-<name>`): signal `input()` and
    `output()`, OnPush, no text of its own (every label is an input), colors and type only from the token
    utilities, spacing from the scale. Material internals only through documented tokens (`--mat-*`).
-2. **Scenarios** in `<name>.scenarios.ts` (`flow: 'Catalog'`): a small preview host with a `model` input, and
+2. **Scenarios** in `<name>.scenarios.ts` (`path: ['Catalog']`): a small preview host with a `model` input, and
    the real cases: long text, one item, many, every tone or state.
 3. **Harness** in `<name>.harness.ts` (`ComponentHarness`, `hostSelector = 'ui-<name>'`), exported from
    `src/testing/index.ts`: the reads and actions a view's test needs, in the user's terms (`openRow('Open Ana')`).
 4. **Tests** in `<name>.spec.ts`, through the harness.
 5. **Docs:** a row in `libs/ui/README.md` (use it for, instead of), the export in `src/index.ts`. A whole-screen
-   composition goes in `src/examples` with its scenarios (`flow: 'Screen patterns'`) and a row under "Screen
+   composition goes in `src/examples` with its scenarios (`path: ['Screen patterns']`) and a row under "Screen
    patterns".
 6. **The gate:** when the hand-built version is recognizable (an element, an attribute, a class), add it to
    `catalog` in `eslint.config.mjs` so screens can't rebuild it. `catalog.spec.ts` fails a component missing any

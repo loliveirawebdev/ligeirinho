@@ -51,7 +51,7 @@ const revenue: ChartSeries = { name: 'Revenue', values: [31800, 33400, 32100, 36
 const costs: ChartSeries = { name: 'Costs', values: [17200, 17900, 18400, 18100, 18800, 19300, 19100, 19900, 19400, 19750, 20300, 20100] };
 
 export const chartScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Chart',
   component: ChartPreview,
   scenarios: {

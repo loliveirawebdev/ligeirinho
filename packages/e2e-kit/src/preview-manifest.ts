@@ -8,7 +8,8 @@ export interface PreviewManifest {
 
 export interface PreviewEntrySummary {
   readonly id: string;
-  readonly flow: string;
+  /** Where the screen lives in the app's navigation (app › section › item › screen…). */
+  readonly path: readonly string[];
   readonly title: string;
   readonly scenarios: readonly string[];
 }
@@ -67,8 +68,9 @@ function isPreviewEntrySummary(candidate: unknown): candidate is PreviewEntrySum
     candidate !== null &&
     'id' in candidate &&
     typeof candidate.id === 'string' &&
-    'flow' in candidate &&
-    typeof candidate.flow === 'string' &&
+    'path' in candidate &&
+    Array.isArray(candidate.path) &&
+    candidate.path.every((step: unknown) => typeof step === 'string') &&
     'title' in candidate &&
     typeof candidate.title === 'string' &&
     'scenarios' in candidate &&

@@ -34,7 +34,7 @@ class ResultPreview {
 }
 
 export const resultScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Result',
   component: ResultPreview,
   scenarios: {

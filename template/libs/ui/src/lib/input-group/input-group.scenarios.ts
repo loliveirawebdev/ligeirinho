@@ -42,7 +42,7 @@ const invite: InputGroupPreviewModel = {
 };
 
 export const inputGroupScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Input group',
   component: InputGroupPreview,
   scenarios: {

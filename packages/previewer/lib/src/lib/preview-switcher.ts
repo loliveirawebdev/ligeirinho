@@ -13,7 +13,7 @@ import type { PreviewEntrySummary } from './scenario-registry';
 
 const MAXIMUM_MATCHES = 50;
 
-/** ⌘K / Ctrl+K: jump to any scenario by typing parts of its flow, screen and name. */
+/** ⌘K / Ctrl+K: jump to any scenario by typing parts of its path, screen and name. */
 @Component({
   selector: 'ligeirinho-preview-switcher',
   changeDetection: ChangeDetectionStrategy.OnPush,

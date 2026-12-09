@@ -22,7 +22,7 @@ class TimelinePreview {
 }
 
 export const timelineScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Timeline',
   component: TimelinePreview,
   scenarios: {

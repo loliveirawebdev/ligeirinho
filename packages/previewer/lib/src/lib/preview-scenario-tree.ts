@@ -12,10 +12,11 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { Tree, TreeItem, TreeItemGroup } from '@angular/aria/tree';
 import {
-  type FlowNode,
   type ScenarioReference,
+  type TreeNode,
   groupKeys,
   pathKeys,
   scenarioKey,
@@ -25,13 +26,14 @@ import type { PreviewEntrySummary } from './scenario-registry';
 const STORAGE_KEY = 'ligeirinho-preview:expanded';
 
 /**
- * The sidebar's scenario tree (flow → entry → scenario), built on Angular Aria's tree: arrow keys move, → opens,
+ * The sidebar's scenario tree, as deep as the app's navigation (app › section › item › screen › subscreen… and
+ * each screen's scenarios), built on Angular Aria's tree: arrow keys move, → opens,
  * ← closes, Enter or a click opens the scenario. Everything starts collapsed except the path to the selected
  * scenario; what the user opens is remembered in this browser. While searching, every match is open.
  */
 @Component({
   selector: 'ligeirinho-preview-scenario-tree',
-  imports: [Tree, TreeItem, TreeItemGroup],
+  imports: [NgTemplateOutlet, Tree, TreeItem, TreeItemGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './preview-scenario-tree.html',
   styleUrl: './preview-scenario-tree.css',
@@ -40,7 +42,7 @@ export class PreviewScenarioTree {
   /** Every entry, for the selection path and "expand all". */
   readonly entries = input.required<readonly PreviewEntrySummary[]>();
   /** The tree to show (already filtered by the search). */
-  readonly flows = input.required<readonly FlowNode[]>();
+  readonly nodes = input.required<readonly TreeNode[]>();
   readonly selection = input.required<ScenarioReference | null>();
   readonly searching = input.required<boolean>();
 
@@ -56,13 +58,15 @@ export class PreviewScenarioTree {
   });
   private readonly scenarioByKey = computed(() => {
     const scenarios = new Map<string, ScenarioReference>();
-    for (const flow of this.flows()) {
-      for (const entry of flow.entries) {
-        for (const scenario of entry.scenarios) {
+    const collect = (nodes: readonly TreeNode[]): void => {
+      for (const node of nodes) {
+        for (const scenario of node.entry?.scenarios ?? []) {
           scenarios.set(scenario.key, { entryId: scenario.entryId, scenarioName: scenario.scenarioName });
         }
+        collect(node.children);
       }
-    }
+    };
+    collect(this.nodes());
     return scenarios;
   });
 

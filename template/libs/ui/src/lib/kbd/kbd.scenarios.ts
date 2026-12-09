@@ -24,7 +24,7 @@ class KbdPreview {
 }
 
 export const kbdScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Kbd',
   component: KbdPreview,
   scenarios: {

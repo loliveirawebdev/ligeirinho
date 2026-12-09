@@ -78,7 +78,7 @@ const navigation: NavigationExampleModel = {
 };
 
 export const navigationScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Navigation',
   component: NavigationExample,
   scenarios: { all: navigation },

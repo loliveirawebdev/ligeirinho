@@ -2,7 +2,7 @@
 
 Every screen is composed from these components. They wrap Angular Material and add the parts it leaves open:
 page structure, states, and the patterns real screens kept getting wrong. Read this before writing a view, and
-look at them in the previewer (`/__preview`, flows **Catalog** and **Screen patterns**).
+look at them in the previewer (`/__preview`, roots **Catalog** and **Screen patterns**).
 
 - **Reuse first.** If a pattern here fits, use it. If it almost fits, change it here, for every screen, and never
   rebuild it in the screen. The lint stops the hand-built versions (`@ligeirinho/use-catalog` in
@@ -65,16 +65,16 @@ Copy helpers (`defineCopy`, `injectCopy`, `selectCopy`, `formatText`, `pluralTex
 
 ## Screen patterns
 
-`src/examples` composes the components into whole screens (flow **Screen patterns**, titled *… pattern* so an
+`src/examples` composes the components into whole screens (root **Screen patterns**, titled *… pattern* so an
 app's own *Dashboard* keeps its name). Copy the composition, not the markup:
 
 | Pattern | Scenario | What it shows |
 |---|---|---|
-| Form controls | `form-controls` (flow **Catalog**) | every Material form control at the compact scale and when to use each: text fields (icon, hint, error, disabled, clear button), text area, date, date range, time, select (one, several), autocomplete, radio, filter chips, checkbox, toggle, slider. Screens use Material directly |
-| Buttons | `buttons` (flow **Catalog**) | every Material button at the compact scale and when to use each: the five text buttons by emphasis (filled, tonal, outlined, elevated, text) (plain, icon, icon at the end, disabled), icon buttons, FABs, the toggle group (also the segmented control: one choice among a few views or modes). Screens use Material's directives directly |
-| Navigation | `navigation` (flow **Catalog**) | tabs (plain, with icons), the menu (icons, a submenu, disabled, the destructive item last), the context menu (right click or Shift+F10, at the pointer), the stepper (horizontal, vertical), the toolbar of a panel, the side sheet (`mat-drawer` at the end, over the list, the record's facts in `ui-detail-list`) |
-| Feedback and overlays | `feedback-and-overlays` (flow **Catalog**) | the destructive confirmation (`ConfirmDialogs`), the bottom sheet of actions, the snack bar with *Undo*, progress bars (determinate, indeterminate, buffer), spinners (alone, in the button that started the work), tooltips, badges (a count, a dot) |
-| Containers and lists | `containers-and-lists` (flow **Catalog**) | cards (outlined, raised; never filled) with their actions under a divider, the accordion, lists (icons, two lines, subheader, selection, dividers), the grid list, the tree |
+| Form controls | `form-controls` (root **Catalog**) | every Material form control at the compact scale and when to use each: text fields (icon, hint, error, disabled, clear button), text area, date, date range, time, select (one, several), autocomplete, radio, filter chips, checkbox, toggle, slider. Screens use Material directly |
+| Buttons | `buttons` (root **Catalog**) | every Material button at the compact scale and when to use each: the five text buttons by emphasis (filled, tonal, outlined, elevated, text) (plain, icon, icon at the end, disabled), icon buttons, FABs, the toggle group (also the segmented control: one choice among a few views or modes). Screens use Material's directives directly |
+| Navigation | `navigation` (root **Catalog**) | tabs (plain, with icons), the menu (icons, a submenu, disabled, the destructive item last), the context menu (right click or Shift+F10, at the pointer), the stepper (horizontal, vertical), the toolbar of a panel, the side sheet (`mat-drawer` at the end, over the list, the record's facts in `ui-detail-list`) |
+| Feedback and overlays | `feedback-and-overlays` (root **Catalog**) | the destructive confirmation (`ConfirmDialogs`), the bottom sheet of actions, the snack bar with *Undo*, progress bars (determinate, indeterminate, buffer), spinners (alone, in the button that started the work), tooltips, badges (a count, a dot) |
+| Containers and lists | `containers-and-lists` (root **Catalog**) | cards (outlined, raised; never filled) with their actions under a divider, the accordion, lists (icons, two lines, subheader, selection, dividers), the grid list, the tree |
 | Back office list | `back-office-list-pattern` | shell, header with the primary action, filter bar, then exactly one of loading, error, empty or the table, *Show more* under it |
 | Back office detail | `back-office-detail-pattern` | back link, the record's name as title with its actions, a notice when something needs attention, facts in titled sections (no cards) |
 | Dashboard | `dashboard-pattern` | shell, header with the period as a toggle, the KPIs as a row split of `ui-statistic`s, the trend as an area `ui-chart` in a panel, recent records in `ui-data-table`; skeletons in place while loading |

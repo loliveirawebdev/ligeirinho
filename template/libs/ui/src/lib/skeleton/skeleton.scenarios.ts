@@ -28,7 +28,7 @@ class SkeletonPreview {
 }
 
 export const skeletonScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Skeleton',
   component: SkeletonPreview,
   scenarios: {

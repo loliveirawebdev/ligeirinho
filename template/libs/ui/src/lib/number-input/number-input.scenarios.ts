@@ -56,7 +56,7 @@ const guests: NumberInputPreviewModel = {
 };
 
 export const numberInputScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Number input',
   component: NumberInputPreview,
   scenarios: {

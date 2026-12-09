@@ -67,7 +67,7 @@ const dashboard: DashboardExampleModel = {
 };
 
 export const dashboardScenarios = defineScenarios({
-  flow: 'Screen patterns',
+  path: ['Screen patterns'],
   title: 'Dashboard pattern',
   component: DashboardExample,
   scenarios: {

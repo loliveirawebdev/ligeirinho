@@ -28,10 +28,13 @@ export {
   MOBILE_PREVIEW_VIEWPORTS,
   type PreviewBreakpoint,
   type PreviewLayout,
+  type PreviewNavigation,
+  type PreviewNavigationItem,
   type PreviewOptions,
   type PreviewTheme,
   type PreviewViewport,
 } from './lib/preview-options';
 export { previewRoutes } from './lib/preview-routes';
+export { offNavigation, orderByNavigation, type OffNavigationEntry } from './lib/preview-workbench.state';
 export { PreviewWorkbenchPage } from './lib/preview-workbench.page';
 export { PreviewRenderPage } from './lib/preview-render.page';

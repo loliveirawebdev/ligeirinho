@@ -6,21 +6,20 @@ import {
   PreviewScenarioNotFound,
   assertUniqueEntryIds,
   buildRenderPath,
-  listFlows,
   resolveScenario,
   summarizeEntries,
 } from '../lib/src/lib/scenario-registry';
 import { CounterView, type CounterViewModel } from './fixtures/counter.view';
 
 const counterScenarios = defineScenarios<CounterViewModel>({
-  flow: 'Counting',
+  path: ['Counting'],
   title: 'Counter panel',
   component: CounterView,
   scenarios: { zero: { count: 0 }, many: { count: 42 } },
 });
 
 const otherCounterScenarios = defineScenarios({
-  flow: 'Other',
+  path: ['Other'],
   title: 'Other counter',
   component: CounterView,
   scenarios: { one: { count: 1 } },
@@ -42,7 +41,7 @@ describe('toEntryId', () => {
 describe('defineScenarios', () => {
   it('keeps the definition and adds the kebab-case id', () => {
     expect(counterScenarios.id).toBe('counter-panel');
-    expect(counterScenarios.flow).toBe('Counting');
+    expect(counterScenarios.path).toEqual(['Counting']);
     expect(counterScenarios.component).toBe(CounterView);
     expect(counterScenarios.scenarios.many).toEqual({ count: 42 });
   });
@@ -80,13 +79,9 @@ describe('assertUniqueEntryIds', () => {
 describe('manifest helpers', () => {
   it('summarizes entries as serializable data', () => {
     expect(JSON.parse(JSON.stringify(summarizeEntries(registry)))).toEqual([
-      { id: 'counter-panel', flow: 'Counting', title: 'Counter panel', scenarios: ['zero', 'many'] },
-      { id: 'other-counter', flow: 'Other', title: 'Other counter', scenarios: ['one'] },
+      { id: 'counter-panel', path: ['Counting'], title: 'Counter panel', scenarios: ['zero', 'many'] },
+      { id: 'other-counter', path: ['Other'], title: 'Other counter', scenarios: ['one'] },
     ]);
-  });
-
-  it('lists flows once, in registry order', () => {
-    expect(listFlows([...registry, counterScenarios])).toEqual(['Counting', 'Other']);
   });
 
   it('builds the render path with the theme', () => {

@@ -58,7 +58,7 @@ class MaskPreview {
 const savedAs = 'Saved as {value}';
 
 export const maskScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Mask',
   component: MaskPreview,
   scenarios: {

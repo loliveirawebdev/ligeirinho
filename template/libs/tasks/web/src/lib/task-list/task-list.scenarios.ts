@@ -11,7 +11,7 @@ const copy = selectCopy(taskListCopy, 'en');
 const readyState: TaskListState = { status: 'ready', tasks: SAMPLE_TASKS, hasMorePages: true, isCreatingTask: false };
 
 export const taskListScenarios = defineScenarios({
-  flow: 'Tasks',
+  path: ['Web'],
   title: 'Task list',
   component: TaskListView,
   scenarios: {

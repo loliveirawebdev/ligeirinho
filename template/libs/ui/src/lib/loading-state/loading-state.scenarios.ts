@@ -13,7 +13,7 @@ class LoadingStatePreview {
 }
 
 export const loadingStateScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Loading state',
   component: LoadingStatePreview,
   scenarios: { loading: { label: 'Loading members…' } },

@@ -173,8 +173,8 @@ describe('entry ids', () => {
 
   it('reads the title of every defineScenarios call, null when it is not a plain string', () => {
     const source = [
-      "export const listScenarios = defineScenarios<List>({ flow: 'Tasks', title: 'Task list', component: List });",
-      'export const detailScenarios = defineScenarios({ flow: "Tasks", title: "Task detail" });',
+      "export const listScenarios = defineScenarios<List>({ path: ['Tasks'], title: 'Task list', component: List });",
+      'export const detailScenarios = defineScenarios({ path: ["Tasks"], title: "Task detail" });',
       'export const computedScenarios = defineScenarios({ title: someTitle });',
     ].join('\n');
     expect(findEntryTitles(source)).toEqual(['Task list', 'Task detail', null]);

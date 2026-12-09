@@ -3,7 +3,7 @@ import { ProfileCardView } from './profile-card.view';
 
 // No type argument: the view-model type comes from the component and the scenario names are kept.
 export const profileCardScenarios = defineScenarios({
-  flow: 'Account',
+  path: ['Settings', 'Account'],
   title: 'Profile card',
   component: ProfileCardView,
   scenarios: {

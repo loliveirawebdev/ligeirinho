@@ -67,7 +67,7 @@ const backOffice: AppShellPreviewModel = { ...SAMPLE_SHELL, pageTitle: 'Members'
 const { user: _signedIn, ...signedOut } = backOffice;
 
 export const appShellScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'App shell',
   component: AppShellPreview,
   scenarios: {

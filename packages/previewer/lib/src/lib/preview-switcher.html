@@ -26,7 +26,7 @@
         (mousemove)="activeIndex.set(index)"
       >
         <span class="match-name">{{ match.scenarioName }}</span>
-        <span class="match-where">{{ match.entryTitle }} · {{ match.flow }}</span>
+        <span class="match-where">{{ match.entryTitle }} · {{ match.where }}</span>
       </li>
     } @empty {
       <li class="no-match" role="presentation">Nothing matches “{{ query() }}”.</li>

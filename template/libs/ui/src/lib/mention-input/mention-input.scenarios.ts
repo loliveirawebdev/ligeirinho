@@ -58,7 +58,7 @@ const comment: MentionInputPreviewModel = {
 };
 
 export const mentionInputScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Mention input',
   component: MentionInputPreview,
   scenarios: {

@@ -39,7 +39,7 @@ const list: MemberListExampleModel = {
 };
 
 export const memberListScenarios = defineScenarios({
-  flow: 'Screen patterns',
+  path: ['Screen patterns'],
   title: 'Back office list pattern',
   component: MemberListExample,
   scenarios: {
@@ -79,7 +79,7 @@ const detail: MemberDetailExampleModel = {
 };
 
 export const memberDetailScenarios = defineScenarios({
-  flow: 'Screen patterns',
+  path: ['Screen patterns'],
   title: 'Back office detail pattern',
   component: MemberDetailExample,
   scenarios: {

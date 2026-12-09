@@ -26,7 +26,7 @@ class NoModelView {}
 
 // The template's form: explicit view-model type.
 const taskListScenarios = defineScenarios<TaskListViewModel>({
-  flow: 'Tasks',
+  path: ['Tasks'],
   title: 'Task list',
   component: TaskListView,
   scenarios: { empty: { tasks: [] }, full: { tasks: ['Write tests'] } },
@@ -35,7 +35,7 @@ const explicitFull: TaskListViewModel | undefined = taskListScenarios.scenarios[
 
 // Inferred form: view-model from the component, scenario names kept.
 const profileScenarios = defineScenarios({
-  flow: 'Account',
+  path: ['Account'],
   title: 'Profile',
   component: ProfileView,
   scenarios: { complete: { name: 'Ada' } },
@@ -44,7 +44,7 @@ const inferredComplete: ProfileViewModel = profileScenarios.scenarios.complete;
 
 // Explicit form with scenario names.
 const namedScenarios = defineScenarios<TaskListViewModel, 'empty'>({
-  flow: 'Tasks',
+  path: ['Tasks'],
   title: 'Named',
   component: TaskListView,
   scenarios: { empty: { tasks: [] } },
@@ -54,7 +54,7 @@ const namedEmpty: TaskListViewModel = namedScenarios.scenarios.empty;
 export const registry: ScenarioRegistry = [taskListScenarios, profileScenarios, namedScenarios];
 
 defineScenarios<TaskListViewModel>({
-  flow: 'Tasks',
+  path: ['Tasks'],
   title: 'Wrong component',
   // @ts-expect-error the component's model is a ProfileViewModel
   component: ProfileView,
@@ -62,7 +62,7 @@ defineScenarios<TaskListViewModel>({
 });
 
 defineScenarios<TaskListViewModel>({
-  flow: 'Tasks',
+  path: ['Tasks'],
   title: 'No model input',
   // @ts-expect-error the component has no `model` input
   component: NoModelView,
@@ -70,7 +70,7 @@ defineScenarios<TaskListViewModel>({
 });
 
 defineScenarios({
-  flow: 'Account',
+  path: ['Account'],
   title: 'Wrong scenario',
   component: ProfileView,
   // @ts-expect-error a scenario must be a ProfileViewModel
@@ -79,7 +79,7 @@ defineScenarios({
 
 // Play functions are keyed by scenario name and get the canvas and `step`.
 defineScenarios({
-  flow: 'Account',
+  path: ['Account'],
   title: 'With play',
   component: ProfileView,
   scenarios: { complete: { name: 'Ada' } },
@@ -92,7 +92,7 @@ defineScenarios({
 });
 
 defineScenarios({
-  flow: 'Account',
+  path: ['Account'],
   title: 'Play for a missing scenario',
   component: ProfileView,
   scenarios: { complete: { name: 'Ada' } },

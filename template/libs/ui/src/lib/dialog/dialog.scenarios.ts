@@ -52,7 +52,7 @@ class DialogPreview {
 }
 
 export const dialogScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Dialog',
   component: DialogPreview,
   scenarios: {

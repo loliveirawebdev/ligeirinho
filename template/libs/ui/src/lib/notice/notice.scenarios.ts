@@ -57,7 +57,7 @@ const longMessage: NoticePreviewModel = {
 };
 
 export const noticeScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Notice',
   component: NoticePreview,
   scenarios: {

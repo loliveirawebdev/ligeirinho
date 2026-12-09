@@ -23,7 +23,7 @@ class TagPreview {
 }
 
 export const tagScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Tag',
   component: TagPreview,
   scenarios: {

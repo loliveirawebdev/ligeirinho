@@ -44,7 +44,7 @@ const members: PageHeaderPreviewModel = {
 };
 
 export const pageHeaderScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Page header',
   component: PageHeaderPreview,
   scenarios: {

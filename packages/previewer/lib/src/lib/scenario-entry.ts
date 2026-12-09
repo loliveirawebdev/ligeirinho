@@ -24,9 +24,14 @@ export interface PlayContext {
 export type PlayFunction = (context: PlayContext) => void | Promise<void>;
 
 export interface ScenarioDefinition<TViewModel, TScenarioName extends string> {
-  /** Groups entries on the preview grid (usually the feature's flow). */
-  readonly flow: string;
-  /** Human title; the entry id is its kebab-case form. */
+  /**
+   * Where the screen lives in the app's navigation, from the app down to the screen that opens this one: app › menu
+   * section › menu item › screen › subscreen…, as deep as the navigation goes (rules/mvvm.md, "Scenarios"). The
+   * screen a menu item opens sits under the item's section, titled like the item: `['Back office', 'Marketing']` +
+   * `'Funnels'`; its detail under it: `['Back office', 'Marketing', 'Funnels']` + `'Funnel'`.
+   */
+  readonly path: readonly string[];
+  /** Human title: the screen's name in the navigation. The entry id is its kebab-case form. */
   readonly title: string;
   readonly component: ViewComponent<TViewModel>;
   /** One example view-model per scenario (empty, full, error, read-only...). */
@@ -48,7 +53,7 @@ export interface ScenarioEntry<TViewModel, TScenarioName extends string = string
  */
 export interface AnyScenarioEntry {
   readonly id: string;
-  readonly flow: string;
+  readonly path: readonly string[];
   readonly title: string;
   readonly component: Type<object>;
   readonly scenarios: Readonly<Record<string, unknown>>;

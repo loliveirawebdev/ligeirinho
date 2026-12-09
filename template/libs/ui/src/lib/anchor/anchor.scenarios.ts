@@ -60,7 +60,7 @@ function section(id: string, title: string, level: 2 | 3 = 2): AnchorSection {
 }
 
 export const anchorScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Anchor',
   component: AnchorPreview,
   scenarios: {

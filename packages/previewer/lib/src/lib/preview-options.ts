@@ -1,5 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import type { ScenarioRegistry } from './scenario-entry';
+import { orderByNavigation } from './preview-workbench.state';
 
 export type PreviewTheme = 'light' | 'dark';
 
@@ -16,10 +17,23 @@ export interface PreviewBreakpoint {
   readonly width: number;
 }
 
+/**
+ * The app's navigation, in its order and as deep as it goes: the apps, each one's menu sections, their items, the
+ * screens under them. A label is one step of the scenarios' `path` (or a screen's title); an item is a label, or a
+ * label with what sits under it. Build it from the app's real menu, so the previewer can't drift from it.
+ */
+export type PreviewNavigation = readonly PreviewNavigationItem[];
+export type PreviewNavigationItem = string | { readonly label: string; readonly children?: PreviewNavigation };
+
 /** `responsive`: phones, tablets and desktops. `mobile`: phones only (`layout.target: mobile` in `.ligeirinho.yml`). */
 export type PreviewLayout = 'responsive' | 'mobile';
 
 export interface PreviewOptions {
+  /**
+   * Orders the scenario tree like the app's navigation, at every level. What it doesn't list keeps the registry's
+   * order, after what it does. Default: the registry's order.
+   */
+  readonly navigation?: PreviewNavigation;
   /** Picks the default presets and ruler: `mobile` shows only phones. Default: responsive. */
   readonly layout?: PreviewLayout;
   /**
@@ -97,7 +111,7 @@ export function toPreviewConfig(registry: ScenarioRegistry, options: PreviewOpti
   }));
   const mobile = options.layout === 'mobile';
   return {
-    registry,
+    registry: orderByNavigation(registry, options.navigation ?? []),
     viewports: [...(options.viewports ?? (mobile ? MOBILE_PREVIEW_VIEWPORTS : DEFAULT_PREVIEW_VIEWPORTS)), ...widthPresets],
     breakpoints: options.breakpoints ?? (mobile ? MOBILE_PREVIEW_BREAKPOINTS : DEFAULT_PREVIEW_BREAKPOINTS),
     themes: options.themes ?? DEFAULT_PREVIEW_THEMES,

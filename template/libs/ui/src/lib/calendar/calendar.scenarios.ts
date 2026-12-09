@@ -78,7 +78,7 @@ const base: CalendarPreviewModel = {
 };
 
 export const calendarScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Calendar',
   component: CalendarPreview,
   scenarios: {

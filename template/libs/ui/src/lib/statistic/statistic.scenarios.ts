@@ -33,7 +33,7 @@ class StatisticPreview {
 }
 
 export const statisticScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Statistic',
   component: StatisticPreview,
   scenarios: {

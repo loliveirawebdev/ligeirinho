@@ -8,81 +8,69 @@
   [value]="selectedValues()"
   (valueChange)="choose($event)"
 >
-  @for (flow of flows(); track flow.key) {
-    <li
-      ngTreeItem
-      #flowItem="ngTreeItem"
-      class="node"
-      [parent]="tree"
-      [value]="flow.key"
-      [label]="flow.flow"
-      [attr.aria-label]="flow.flow"
-      [selectable]="false"
-      [expanded]="isExpanded(flow.key)"
-      (expandedChange)="setExpanded(flow.key, $event)"
+  @for (node of nodes(); track node.key) {
+    <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: node, parent: tree, depth: 0 }" />
+  }
+</ul>
+
+<!-- One step of the navigation (an app, a section, an item, a screen): its scenarios first, then what sits under it. -->
+<ng-template #nodeTemplate let-node let-parent="parent" let-depth="depth">
+  <li
+    ngTreeItem
+    #item="ngTreeItem"
+    class="node"
+    [parent]="parent"
+    [value]="node.key"
+    [label]="node.name"
+    [attr.aria-label]="node.name"
+    [selectable]="false"
+    [expanded]="isExpanded(node.key)"
+    (expandedChange)="setExpanded(node.key, $event)"
+  >
+    <span
+      class="row"
+      [class.row-top]="depth === 0"
+      [class.row-screen]="node.entry !== undefined"
+      [style.--depth]="depth"
+      [title]="node.name"
     >
-      <span class="row row-flow">
-        <span class="chevron" aria-hidden="true"></span>
-        <span class="label">
-          @for (part of flow.label; track $index) {
-            @if (part.match) {<mark>{{ part.text }}</mark>} @else {{{ part.text }}}
-          }
-        </span>
-        <span class="count" aria-hidden="true">{{ flow.entries.length }}</span>
+      <span class="chevron" aria-hidden="true"></span>
+      <span class="label">
+        @for (part of node.label; track $index) {
+          @if (part.match) {<mark>{{ part.text }}</mark>} @else {{{ part.text }}}
+        }
       </span>
-      <ul role="group">
-        <ng-template ngTreeItemGroup [ownedBy]="flowItem" #flowGroup="ngTreeItemGroup">
-          @for (entry of flow.entries; track entry.key) {
+      <span class="count" aria-hidden="true">{{ node.count }}</span>
+    </span>
+    <ul role="group">
+      <ng-template ngTreeItemGroup [ownedBy]="item" #group="ngTreeItemGroup">
+        @if (node.entry; as entry) {
+          @for (scenario of entry.scenarios; track scenario.key) {
             <li
               ngTreeItem
-              #entryItem="ngTreeItem"
               class="node"
-              [parent]="flowGroup"
-              [value]="entry.key"
-              [label]="entry.title"
-              [attr.aria-label]="entry.title"
-              [selectable]="false"
-              [expanded]="isExpanded(entry.key)"
-              (expandedChange)="setExpanded(entry.key, $event)"
+              [parent]="group"
+              [value]="scenario.key"
+              [label]="scenario.scenarioName"
+              [attr.aria-label]="scenario.hasPlay ? scenario.scenarioName + ', has play steps' : scenario.scenarioName"
             >
-              <span class="row row-entry">
-                <span class="chevron" aria-hidden="true"></span>
+              <span class="row row-scenario" [style.--depth]="depth + 1">
                 <span class="label">
-                  @for (part of entry.label; track $index) {
+                  @for (part of scenario.label; track $index) {
                     @if (part.match) {<mark>{{ part.text }}</mark>} @else {{{ part.text }}}
                   }
                 </span>
-                <span class="count" aria-hidden="true">{{ entry.scenarios.length }}</span>
+                @if (scenario.hasPlay) {
+                  <span class="play-mark" title="Has play steps">steps</span>
+                }
               </span>
-              <ul role="group">
-                <ng-template ngTreeItemGroup [ownedBy]="entryItem" #entryGroup="ngTreeItemGroup">
-                  @for (scenario of entry.scenarios; track scenario.key) {
-                    <li
-                      ngTreeItem
-                      class="node"
-                      [parent]="entryGroup"
-                      [value]="scenario.key"
-                      [label]="scenario.scenarioName"
-                      [attr.aria-label]="scenario.hasPlay ? scenario.scenarioName + ', has play steps' : scenario.scenarioName"
-                    >
-                      <span class="row row-scenario">
-                        <span class="label">
-                          @for (part of scenario.label; track $index) {
-                            @if (part.match) {<mark>{{ part.text }}</mark>} @else {{{ part.text }}}
-                          }
-                        </span>
-                        @if (scenario.hasPlay) {
-                          <span class="play-mark" title="Has play steps">steps</span>
-                        }
-                      </span>
-                    </li>
-                  }
-                </ng-template>
-              </ul>
             </li>
           }
-        </ng-template>
-      </ul>
-    </li>
-  }
-</ul>
+        }
+        @for (child of node.children; track child.key) {
+          <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: child, parent: group, depth: depth + 1 }" />
+        }
+      </ng-template>
+    </ul>
+  </li>
+</ng-template>

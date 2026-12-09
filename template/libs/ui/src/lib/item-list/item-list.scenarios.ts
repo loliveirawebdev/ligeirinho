@@ -27,7 +27,7 @@ const invoices: readonly ListItem[] = [
 ];
 
 export const itemListScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Item list',
   component: ItemListPreview,
   scenarios: {

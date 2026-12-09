@@ -27,11 +27,14 @@ test.describe('workbench', () => {
     ).toBeVisible();
   });
 
-  test('the scenario tree starts collapsed, except the path to the open scenario', async ({ page }) => {
+  test('the scenario tree starts collapsed, except the path to the open scenario, however deep', async ({ page }) => {
     await page.goto('/__preview');
 
     const tree = page.getByRole('tree', { name: 'Scenarios' });
-    await expect.poll(() => visibleTreeItems(page)).toEqual(['Account', 'Profile card', 'complete', 'minimal', 'Tasks']);
+    await expect
+      .poll(() => visibleTreeItems(page))
+      .toEqual(['Settings', 'Account', 'Profile card', 'complete', 'minimal', 'Tasks']);
+    await expect(tree.getByRole('treeitem', { name: 'Settings', exact: true })).toHaveAttribute('aria-expanded', 'true');
     await expect(tree.getByRole('treeitem', { name: 'Account', exact: true })).toHaveAttribute('aria-expanded', 'true');
     await expect(tree.getByRole('treeitem', { name: 'Tasks', exact: true })).toHaveAttribute('aria-expanded', 'false');
     await expect(tree.getByRole('treeitem', { name: 'complete', exact: true })).toHaveAttribute('aria-current', 'page');
@@ -45,7 +48,7 @@ test.describe('workbench', () => {
       'aria-current',
       'page',
     );
-    await expect(tree.getByRole('treeitem', { name: 'Account', exact: true })).toHaveAttribute('aria-expanded', 'false');
+    await expect(tree.getByRole('treeitem', { name: 'Settings', exact: true })).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('picking a scenario keeps the size and theme in the URL', async ({ page }) => {
@@ -97,9 +100,9 @@ test.describe('workbench', () => {
 
     await expect(tree.getByRole('treeitem', { name: 'Tasks', exact: true })).toHaveAttribute('aria-expanded', 'true');
     await page.getByRole('button', { name: 'Collapse all' }).click();
-    await expect.poll(() => visibleTreeItems(page)).toEqual(['Account', 'Tasks']);
+    await expect.poll(() => visibleTreeItems(page)).toEqual(['Settings', 'Tasks']);
     await page.getByRole('button', { name: 'Expand all' }).click();
-    await expect.poll(() => visibleTreeItems(page)).toHaveLength(10);
+    await expect.poll(() => visibleTreeItems(page)).toHaveLength(11);
   });
 
   test('the filter opens every match, highlights it and Enter opens the first one', async ({ page }) => {
@@ -221,10 +224,10 @@ test.describe('workbench', () => {
     expect(manifest).toEqual({
       basePath: '/__preview',
       entries: [
-        { id: 'profile-card', flow: 'Account', title: 'Profile card', scenarios: ['complete', 'minimal'] },
+        { id: 'profile-card', path: ['Settings', 'Account'], title: 'Profile card', scenarios: ['complete', 'minimal'] },
         {
           id: 'task-list',
-          flow: 'Tasks',
+          path: ['Tasks'],
           title: 'Task list',
           scenarios: ['empty', 'full', 'error', 'confirmDelete'],
         },

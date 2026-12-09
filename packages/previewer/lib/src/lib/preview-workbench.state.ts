@@ -1,4 +1,4 @@
-import type { PreviewTheme, PreviewViewport } from './preview-options';
+import type { PreviewNavigation, PreviewTheme, PreviewViewport } from './preview-options';
 import type { PreviewEntrySummary } from './scenario-registry';
 
 /** Everything the workbench shows, kept in the URL so a reload or a shared link opens the same view. */
@@ -94,14 +94,14 @@ export function rulerTicks(length: number, scale: number): RulerTick[] {
   return ticks;
 }
 
-/** The entries whose title or scenario names contain the search text, keeping only the matching scenarios. */
+/** The entries whose title, path or scenario names contain the search text, keeping only the matching scenarios. */
 export function filterEntries(entries: readonly PreviewEntrySummary[], search: string): PreviewEntrySummary[] {
   const needle = search.trim().toLowerCase();
   if (needle === '') {
     return [...entries];
   }
   return entries.flatMap((entry) => {
-    if (entry.title.toLowerCase().includes(needle) || entry.flow.toLowerCase().includes(needle)) {
+    if ([...entry.path, entry.title].some((label) => label.toLowerCase().includes(needle))) {
       return [entry];
     }
     const scenarios = entry.scenarios.filter((scenarioName) => scenarioName.toLowerCase().includes(needle));
@@ -156,18 +156,23 @@ export interface LabelPart {
   readonly match: boolean;
 }
 
-export interface FlowNode {
+/**
+ * A step of the scenario tree: an app, a menu section, a menu item, a screen. A screen with scenarios carries its
+ * `entry`; any node can hold more nodes under it (a list's detail, the detail's dialog), however deep.
+ */
+export interface TreeNode {
   readonly key: string;
-  readonly flow: string;
+  readonly name: string;
   readonly label: readonly LabelPart[];
-  readonly entries: readonly EntryNode[];
+  readonly entry: EntryNode | undefined;
+  readonly children: readonly TreeNode[];
+  /** What it holds, shown next to it: its scenarios and the nodes under it. */
+  readonly count: number;
 }
 
 export interface EntryNode {
-  readonly key: string;
   readonly id: string;
   readonly title: string;
-  readonly label: readonly LabelPart[];
   readonly scenarios: readonly ScenarioNode[];
 }
 
@@ -181,20 +186,196 @@ export interface ScenarioNode {
 
 export interface ScenarioMatch extends ScenarioReference {
   readonly key: string;
-  readonly flow: string;
   readonly entryTitle: string;
+  /** The entry's path, `›` between its steps. */
+  readonly where: string;
 }
 
-export function flowKey(flow: string): string {
-  return `flow:${flow}`;
-}
-
-export function entryKey(entryId: string): string {
-  return `entry:${entryId}`;
+/** The tree key of a node, from its steps (its path plus its own name). */
+export function nodeKey(steps: readonly string[]): string {
+  return `node:${JSON.stringify(steps)}`;
 }
 
 export function scenarioKey(reference: ScenarioReference): string {
   return `scenario:${reference.entryId}:${reference.scenarioName}`;
+}
+
+/** What the tree is built from: an entry's place (`path` + `title`). */
+interface Placed {
+  readonly path: readonly string[];
+  readonly title: string;
+}
+
+interface Branch<TEntry> {
+  readonly name: string;
+  entry: TEntry | undefined;
+  readonly children: Branch<TEntry>[];
+}
+
+/** The entries as a tree by their steps, every level in the order its nodes first appear. */
+function growTree<TEntry extends Placed>(entries: readonly TEntry[]): Branch<TEntry>[] {
+  const roots: Branch<TEntry>[] = [];
+  for (const entry of entries) {
+    let level = roots;
+    let node: Branch<TEntry> | undefined;
+    for (const name of [...entry.path, entry.title]) {
+      node = level.find((candidate) => candidate.name === name);
+      if (node === undefined) {
+        node = { name, entry: undefined, children: [] };
+        level.push(node);
+      }
+      level = node.children;
+    }
+    if (node !== undefined) {
+      node.entry = entry;
+    }
+  }
+  return roots;
+}
+
+/** A level sorted like `navigation`: the listed nodes in its order, then the rest as they were. */
+function sortLevel<TEntry>(level: readonly Branch<TEntry>[], navigation: PreviewNavigation): Branch<TEntry>[] {
+  const labels = navigation.map((item) => (typeof item === 'string' ? item : item.label));
+  const rank = (node: Branch<TEntry>): number => {
+    const index = labels.indexOf(node.name);
+    return index === -1 ? labels.length : index;
+  };
+  // Array.prototype.sort is stable: unlisted nodes keep their order.
+  return [...level].sort((a, b) => rank(a) - rank(b));
+}
+
+function childNavigation(navigation: PreviewNavigation, name: string): PreviewNavigation {
+  const item = navigation.find((candidate) => typeof candidate !== 'string' && candidate.label === name);
+  return item === undefined || typeof item === 'string' ? [] : (item.children ?? []);
+}
+
+/**
+ * The entries in the order of the app's navigation, at every level of their path: the tree read top-down, a screen
+ * before what sits under it. What `navigation` doesn't list keeps its order, after what it does.
+ */
+export function orderByNavigation<TEntry extends Placed>(
+  entries: readonly TEntry[],
+  navigation: PreviewNavigation,
+): TEntry[] {
+  const walk = (level: readonly Branch<TEntry>[], levelNavigation: PreviewNavigation): TEntry[] =>
+    sortLevel(level, levelNavigation).flatMap((node) => [
+      ...(node.entry === undefined ? [] : [node.entry]),
+      ...walk(node.children, childNavigation(levelNavigation, node.name)),
+    ]);
+  return walk(growTree(entries), navigation);
+}
+
+/** An entry whose place leaves the app's navigation: a step the menu doesn't have at that level. */
+export interface OffNavigationEntry {
+  readonly id: string;
+  readonly path: readonly string[];
+  readonly unknownStep: string;
+}
+
+/**
+ * The entries whose place (`path` + `title`) doesn't follow `navigation` while it goes: every step must be an item
+ * of the menu at its level until the menu has nothing under that item; from there on (a list's detail, its dialog)
+ * the screens are free. Empty when the previewer mirrors the navigation.
+ */
+export function offNavigation(
+  entries: readonly (Placed & { readonly id: string })[],
+  navigation: PreviewNavigation,
+): OffNavigationEntry[] {
+  return entries.flatMap((entry) => {
+    let level = navigation;
+    for (const step of [...entry.path, entry.title]) {
+      if (level.length === 0) {
+        return [];
+      }
+      const item = level.find((candidate) => (typeof candidate === 'string' ? candidate : candidate.label) === step);
+      if (item === undefined) {
+        return [{ id: entry.id, path: [...entry.path], unknownStep: step }];
+      }
+      level = typeof item === 'string' ? [] : (item.children ?? []);
+    }
+    return [];
+  });
+}
+
+/** The sidebar tree of the entries that match the search: their path's steps, then the screen and its scenarios. */
+export function buildScenarioTree(
+  entries: readonly PreviewEntrySummary[],
+  search: string,
+  hasPlay: (reference: ScenarioReference) => boolean,
+): TreeNode[] {
+  const toNode = (branch: Branch<PreviewEntrySummary>, parentSteps: readonly string[]): TreeNode => {
+    const steps = [...parentSteps, branch.name];
+    const children = branch.children.map((child) => toNode(child, steps));
+    const entry = branch.entry;
+    const entryNode: EntryNode | undefined =
+      entry === undefined
+        ? undefined
+        : {
+            id: entry.id,
+            title: entry.title,
+            scenarios: entry.scenarios.map((scenarioName) => {
+              const reference = { entryId: entry.id, scenarioName };
+              return {
+                key: scenarioKey(reference),
+                ...reference,
+                label: highlight(scenarioName, search),
+                hasPlay: hasPlay(reference),
+              };
+            }),
+          };
+    return {
+      key: nodeKey(steps),
+      name: branch.name,
+      label: highlight(branch.name, search),
+      entry: entryNode,
+      children,
+      count: (entryNode?.scenarios.length ?? 0) + children.length,
+    };
+  };
+  return growTree(filterEntries(entries, search)).map((branch) => toNode(branch, []));
+}
+
+/** Every node key from the top down to an entry's own node. */
+function stepKeys(entry: Placed): string[] {
+  const steps = [...entry.path, entry.title];
+  return steps.map((_, index) => nodeKey(steps.slice(0, index + 1)));
+}
+
+/** The node keys that must be open to show a scenario: every step of its path and its screen. */
+export function pathKeys(entries: readonly PreviewEntrySummary[], reference: ScenarioReference | null): string[] {
+  const entry = entries.find((candidate) => candidate.id === reference?.entryId);
+  return entry === undefined ? [] : stepKeys(entry);
+}
+
+/** Every node key, for "expand all". */
+export function groupKeys(entries: readonly PreviewEntrySummary[]): string[] {
+  return [...new Set(entries.flatMap(stepKeys))];
+}
+
+/**
+ * Scenarios for the quick switcher: every word of the query must appear in "path title scenario", in any order.
+ * An empty query lists the first ones.
+ */
+export function searchScenarios(
+  entries: readonly PreviewEntrySummary[],
+  query: string,
+  limit: number,
+): ScenarioMatch[] {
+  const words = query.toLowerCase().split(/\s+/).filter((word) => word !== '');
+  const matches: ScenarioMatch[] = [];
+  for (const entry of entries) {
+    for (const scenarioName of entry.scenarios) {
+      const haystack = `${entry.path.join(' ')} ${entry.title} ${entry.id} ${scenarioName}`.toLowerCase();
+      if (words.every((word) => haystack.includes(word))) {
+        const reference = { entryId: entry.id, scenarioName };
+        matches.push({ ...reference, key: scenarioKey(reference), entryTitle: entry.title, where: entry.path.join(' › ') });
+      }
+      if (matches.length >= limit) {
+        return matches;
+      }
+    }
+  }
+  return matches;
 }
 
 /** Splits `text` around every case-insensitive occurrence of `search`. */
@@ -217,73 +398,4 @@ export function highlight(text: string, search: string): LabelPart[] {
     parts.push({ text: text.slice(start), match: false });
   }
   return parts;
-}
-
-/** The sidebar tree, flow → entry → scenario, of the entries that match the search. */
-export function buildScenarioTree(
-  entries: readonly PreviewEntrySummary[],
-  search: string,
-  hasPlay: (reference: ScenarioReference) => boolean,
-): FlowNode[] {
-  const visible = filterEntries(entries, search);
-  const flows = [...new Set(visible.map((entry) => entry.flow))];
-  return flows.map((flow) => ({
-    key: flowKey(flow),
-    flow,
-    label: highlight(flow, search),
-    entries: visible
-      .filter((entry) => entry.flow === flow)
-      .map((entry) => ({
-        key: entryKey(entry.id),
-        id: entry.id,
-        title: entry.title,
-        label: highlight(entry.title, search),
-        scenarios: entry.scenarios.map((scenarioName) => {
-          const reference = { entryId: entry.id, scenarioName };
-          return {
-            key: scenarioKey(reference),
-            ...reference,
-            label: highlight(scenarioName, search),
-            hasPlay: hasPlay(reference),
-          };
-        }),
-      })),
-  }));
-}
-
-/** The flow and entry keys that must be open to show a scenario. */
-export function pathKeys(entries: readonly PreviewEntrySummary[], reference: ScenarioReference | null): string[] {
-  const entry = entries.find((candidate) => candidate.id === reference?.entryId);
-  return entry === undefined ? [] : [flowKey(entry.flow), entryKey(entry.id)];
-}
-
-/** Every flow and entry key, for "expand all". */
-export function groupKeys(entries: readonly PreviewEntrySummary[]): string[] {
-  return [...new Set(entries.map((entry) => flowKey(entry.flow))), ...entries.map((entry) => entryKey(entry.id))];
-}
-
-/**
- * Scenarios for the quick switcher: every word of the query must appear in "flow title scenario", in any order.
- * An empty query lists the first ones.
- */
-export function searchScenarios(
-  entries: readonly PreviewEntrySummary[],
-  query: string,
-  limit: number,
-): ScenarioMatch[] {
-  const words = query.toLowerCase().split(/\s+/).filter((word) => word !== '');
-  const matches: ScenarioMatch[] = [];
-  for (const entry of entries) {
-    for (const scenarioName of entry.scenarios) {
-      const haystack = `${entry.flow} ${entry.title} ${entry.id} ${scenarioName}`.toLowerCase();
-      if (words.every((word) => haystack.includes(word))) {
-        const reference = { entryId: entry.id, scenarioName };
-        matches.push({ ...reference, key: scenarioKey(reference), flow: entry.flow, entryTitle: entry.title });
-      }
-      if (matches.length >= limit) {
-        return matches;
-      }
-    }
-  }
-  return matches;
 }

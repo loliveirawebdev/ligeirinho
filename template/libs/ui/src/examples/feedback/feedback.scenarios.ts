@@ -53,7 +53,7 @@ const feedback: FeedbackExampleModel = {
 };
 
 export const feedbackScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Feedback and overlays',
   component: FeedbackExample,
   scenarios: { all: feedback },

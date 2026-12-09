@@ -10,7 +10,7 @@ function gridHtml(scenarioPages: FakeScenarioPages): string {
     basePath: '/__preview',
     entries: Object.entries(scenarioPages).map(([id, scenarios]) => ({
       id,
-      flow: 'Fake',
+      path: ['Fake'],
       title: id,
       scenarios: Object.keys(scenarios),
     })),

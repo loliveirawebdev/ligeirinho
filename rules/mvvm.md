@@ -11,6 +11,28 @@ Three pieces per screen, each in a file with a fixed suffix:
 Plus one file next to the view: `*.scenarios.ts` with the scenarios (empty, full, error, read-only…), each one an
 example view-model. Scenarios are the fixtures for the tests and the previewer (see [testing.md](testing.md)).
 
+## The previewer mirrors the navigation
+
+Each `*.scenarios.ts` says where its screen lives in the app's navigation: `path` from the app down to the screen
+that opens this one, `title` the screen's own name as the navigation shows it, as deep as the navigation goes,
+never a fixed number of levels:
+
+**app › menu section › menu item › screen › subscreen › …**
+
+- The screen a menu item opens sits under the item's section, titled like the item:
+  `path: ['Back office', 'Marketing'], title: 'Funnels'`. Its detail goes under it (`[..., 'Funnels']` + `'Funnel'`),
+  the detail's dialogs and tabs under the detail, and so on.
+- A screen outside the menu (sign-in, a refusal, a public page) sits under its app, in the place the user reaches it.
+- No grouping of our own (a feature's name, an area, "Blocks", "Dialogs"): only steps the user sees in the app.
+  The catalog's own roots, `Catalog` and `Screen patterns`, are the one exception.
+- `previewRoutes(registry, { navigation })` gets the app's navigation, built from the real menu (its items and
+  copy), so the tree keeps the menu's order at every level and can't drift from it.
+
+**Enforced by:**
+- **test** in the app: `offNavigation(scenarioRegistry, navigation)` is empty (every step follows the menu while
+  it has that level).
+- **checklist**: a screen whose `path` is not where the user reaches it.
+
 **Why:**
 - A pure view renders in the previewer with any scenario, without mocking services.
 - A view-model built by a pure function is tested with one line per case, without TestBed.

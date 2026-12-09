@@ -51,7 +51,7 @@ class NotificationPreview {
 }
 
 export const notificationScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Notification',
   component: NotificationPreview,
   scenarios: {

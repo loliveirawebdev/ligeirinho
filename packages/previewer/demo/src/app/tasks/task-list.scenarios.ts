@@ -14,7 +14,7 @@ const fullTasks: TaskListViewModel = {
 };
 
 export const taskListScenarios = defineScenarios<TaskListViewModel>({
-  flow: 'Tasks',
+  path: ['Tasks'],
   title: 'Task list',
   component: TaskListView,
   scenarios: {

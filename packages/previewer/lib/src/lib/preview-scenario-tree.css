@@ -17,11 +17,12 @@ ul {
 }
 
 .row {
+  --depth: 0;
   display: flex;
   align-items: center;
   gap: 6px;
   min-height: 28px;
-  padding: 3px 8px;
+  padding: 3px 8px 3px calc(8px + var(--depth) * 14px);
   border-radius: 5px;
   cursor: pointer;
   user-select: none;
@@ -36,7 +37,7 @@ ul {
   outline-offset: -2px;
 }
 
-.row-flow {
+.row-top {
   margin-top: 6px;
   font-size: 11px;
   font-weight: 600;
@@ -45,13 +46,13 @@ ul {
   color: var(--pv-muted);
 }
 
-.row-entry {
-  padding-left: 14px;
+.row-screen {
   font-weight: 600;
 }
 
+/* A scenario has no chevron: it lines up with the label of its screen. */
 .row-scenario {
-  padding-left: 38px;
+  padding-left: calc(24px + var(--depth) * 14px);
   justify-content: space-between;
 }
 

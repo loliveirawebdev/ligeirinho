@@ -37,7 +37,7 @@ class AvatarPreview {
 }
 
 export const avatarScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Avatar',
   component: AvatarPreview,
   scenarios: {

@@ -65,7 +65,7 @@ const labels: TransferLabels = {
 const team: TransferPreviewModel = { items: PEOPLE, labels, value: ['bruno', 'elisa'] };
 
 export const transferScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Transfer',
   component: TransferPreview,
   scenarios: {

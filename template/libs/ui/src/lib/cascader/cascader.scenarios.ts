@@ -99,7 +99,7 @@ const CATEGORIES: readonly CascaderOption[] = [
 const city: CascaderPreviewModel = { label: 'City', backLabel: 'Back to {label}', options: PLACES, value: [] };
 
 export const cascaderScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Cascader',
   component: CascaderPreview,
   scenarios: {

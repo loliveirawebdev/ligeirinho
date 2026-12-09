@@ -22,7 +22,7 @@ class BreadcrumbPreview {
 }
 
 export const breadcrumbScenarios = defineScenarios({
-  flow: 'Catalog',
+  path: ['Catalog'],
   title: 'Breadcrumb',
   component: BreadcrumbPreview,
   scenarios: {
