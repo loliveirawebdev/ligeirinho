@@ -23,6 +23,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSortModule, type Sort } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { hostIsAtLeast } from '../space-width';
+import { Tag, type TagTone } from '../tag/tag';
 
 export interface DataTableColumn {
   readonly key: string;
@@ -52,15 +53,16 @@ export interface DataTableRow {
   readonly action?: DataTableRowAction;
   /** With `reorder`: the row keeps its place (no handle) and no other row moves past it. */
   readonly fixed?: boolean;
-  /** An icon before the row's title that sets it apart (the entry page's star); its label is heard with the row. */
+  /** A tag after the row's title that sets it apart (*Entry page*); it is heard with the row too. */
   readonly marker?: DataTableRowMarker;
 }
 
-/** What sets a row apart from the others: an icon seen before its title, and words heard in its place. */
+/** What sets a row apart from the others: a tag after its title. */
 export interface DataTableRowMarker {
-  readonly icon: string;
   /** *Entry page*. */
   readonly label: string;
+  /** `primary` by default: highlighted. */
+  readonly tone?: TagTone;
 }
 
 /** A row's own action: its words (a text button on wide screens), and its icon (an icon button on phones). */
@@ -187,6 +189,7 @@ const TABLE_MIN_WIDTH = 600;
 @Component({
   selector: 'ui-data-table',
   imports: [
+    Tag,
     DragDropModule,
     MatButtonModule,
     MatCheckboxModule,

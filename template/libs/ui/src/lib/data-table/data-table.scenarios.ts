@@ -232,7 +232,7 @@ export const dataTableScenarios = defineScenarios({
       reorderable: true,
       rows: SAMPLE_MEMBER_ROWS.map((row, index) =>
         index === 0
-          ? { ...row, fixed: true, marker: { icon: 'star', label: 'Owner' } }
+          ? { ...row, fixed: true, marker: { label: 'Owner' } }
           : { ...row, action: { label: `Make ${row.cells['name'] ?? ''} the owner`, shortLabel: 'Make owner', icon: 'star' } },
       ),
       addLabel: 'Add member',

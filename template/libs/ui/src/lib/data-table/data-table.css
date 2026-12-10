@@ -206,15 +206,10 @@ ui-data-table {
   font-size: 20px;
 }
 
-/* A row's marker (the entry page's star) before its title, in the brand's color. */
+/* A row's marker (*Entry page*) right after its title. */
 .ui-data-marker {
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin-inline-end: 6px;
-  font-size: 18px;
-  vertical-align: -3px;
-  color: var(--mat-sys-primary);
+  margin-inline-start: 8px;
 }
 
 .ui-data-more-label {

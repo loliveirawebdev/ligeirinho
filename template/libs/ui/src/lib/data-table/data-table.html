@@ -67,10 +67,10 @@
           <td mat-cell *matCellDef="let row" [class.ui-align-end]="column.align === 'end'">
             @if (first) {
               <button type="button" class="ui-row-action text-body-large" [attr.aria-label]="openLabelOf(row)" (click)="rowOpened.emit(row.id)">
-                @if (row.marker; as marker) {
-                  <mat-icon class="ui-data-marker" aria-hidden="true">{{ marker.icon }}</mat-icon>
-                }
                 {{ row.cells[column.key] }}
+                @if (row.marker; as marker) {
+                  <ui-tag class="ui-data-marker" aria-hidden="true" [label]="marker.label" [tone]="marker.tone ?? 'primary'" />
+                }
               </button>
             } @else {
               {{ row.cells[column.key] }}
@@ -139,7 +139,8 @@
       <button mat-list-item type="button" (click)="rowOpened.emit(row.id)">
         <span matListItemTitle
           ><span class="ui-data-open sr-only">{{ openLabelOf(row) }}</span
-          >@if (row.marker; as marker) {<mat-icon class="ui-data-marker" aria-hidden="true">{{ marker.icon }}</mat-icon>}<span class="ui-data-title" aria-hidden="true">{{ row.cells[titleKey()] }}</span></span
+          ><span class="ui-data-title" aria-hidden="true">{{ row.cells[titleKey()] }}</span
+              >@if (row.marker; as marker) {<ui-tag class="ui-data-marker" aria-hidden="true" [label]="marker.label" [tone]="marker.tone ?? 'primary'" />}</span
         >
         <span class="ui-data-detail text-body-medium text-on-surface-variant" [class.ui-data-detail-labeled]="phoneLabels()">
           @for (line of detailLines(row); track line.key) {
