@@ -19,17 +19,19 @@
         <ng-container matColumnDef="ui-move">
           <th mat-header-cell *matHeaderCellDef class="ui-data-tool"></th>
           <td mat-cell *matCellDef="let row" class="ui-data-tool">
-            <button
-              type="button"
-              class="ui-data-handle"
-              cdkDragHandle
-              aria-keyshortcuts="ArrowUp ArrowDown"
-              [attr.aria-label]="order.handleLabel(title(row))"
-              [attr.data-handle]="row.id"
-              (keydown)="moveByKey($event, row)"
-            >
-              <mat-icon aria-hidden="true">drag_indicator</mat-icon>
-            </button>
+            @if (!row.fixed) {
+              <button
+                type="button"
+                class="ui-data-handle"
+                cdkDragHandle
+                aria-keyshortcuts="ArrowUp ArrowDown"
+                [attr.aria-label]="order.handleLabel(title(row))"
+                [attr.data-handle]="row.id"
+                (keydown)="moveByKey($event, row)"
+              >
+                <mat-icon aria-hidden="true">drag_indicator</mat-icon>
+              </button>
+            }
           </td>
         </ng-container>
       }
@@ -73,12 +75,26 @@
           </td>
         </ng-container>
       }
+      @if (hasActions()) {
+        <ng-container matColumnDef="ui-action">
+          <th mat-header-cell *matHeaderCellDef class="ui-data-action"></th>
+          <td mat-cell *matCellDef="let row" class="ui-data-action">
+            @if (row.action; as action) {
+              <button matButton type="button" [attr.aria-label]="action.label" (click)="rowAction.emit(row.id)">
+                <mat-icon aria-hidden="true">{{ action.icon }}</mat-icon>
+                {{ action.shortLabel ?? action.label }}
+              </button>
+            }
+          </td>
+        </ng-container>
+      }
       <tr mat-header-row *matHeaderRowDef="columnKeys()"></tr>
       <tr
         mat-row
         class="ui-data-row"
         *matRowDef="let row; columns: columnKeys()"
         cdkDrag
+        [cdkDragDisabled]="row.fixed === true"
         [cdkDragData]="row"
         [class.ui-data-selected]="isSelected(row)"
       ></tr>
@@ -95,19 +111,23 @@
     (cdkDropListDropped)="drop($event)"
   >
     @for (row of rows(); track row.id) {
-      <div class="ui-data-list-row" cdkDrag [cdkDragData]="row" [class.ui-data-selected]="isSelected(row)">
+      <div class="ui-data-list-row" cdkDrag [cdkDragDisabled]="row.fixed === true" [cdkDragData]="row" [class.ui-data-selected]="isSelected(row)">
         @if (reorder(); as order) {
-          <button
-            type="button"
-            class="ui-data-handle"
-            cdkDragHandle
-            aria-keyshortcuts="ArrowUp ArrowDown"
-            [attr.aria-label]="order.handleLabel(title(row))"
-            [attr.data-handle]="row.id"
-            (keydown)="moveByKey($event, row)"
-          >
-            <mat-icon aria-hidden="true">drag_indicator</mat-icon>
-          </button>
+          @if (row.fixed) {
+            <span class="ui-data-handle-room" aria-hidden="true"></span>
+          } @else {
+            <button
+              type="button"
+              class="ui-data-handle"
+              cdkDragHandle
+              aria-keyshortcuts="ArrowUp ArrowDown"
+              [attr.aria-label]="order.handleLabel(title(row))"
+              [attr.data-handle]="row.id"
+              (keydown)="moveByKey($event, row)"
+            >
+              <mat-icon aria-hidden="true">drag_indicator</mat-icon>
+            </button>
+          }
         }
         @if (selection(); as picked) {
           <mat-checkbox [checked]="isSelected(row)" [aria-label]="picked.text.selectRow(title(row))" (change)="toggleRow(row)" />
@@ -126,6 +146,11 @@
           }
         </span>
       </button>
+      @if (row.action; as action) {
+        <button matIconButton type="button" class="ui-data-list-action" [attr.aria-label]="action.label" (click)="rowAction.emit(row.id)">
+          <mat-icon aria-hidden="true">{{ action.icon }}</mat-icon>
+        </button>
+      }
       </div>
     }
   </mat-action-list>

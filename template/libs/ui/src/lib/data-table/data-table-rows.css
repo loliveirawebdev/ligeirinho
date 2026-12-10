@@ -7,7 +7,9 @@
 }
 
 .ui-data-tool > *,
+.ui-data-action > *,
 .ui-data-list-row > .ui-data-handle,
+.ui-data-list-row > .ui-data-list-action,
 .ui-data-list-row > mat-checkbox {
   position: relative;
   z-index: 1;
@@ -146,4 +148,23 @@
 
 .ui-data-bulk-actions > * {
   flex-shrink: 0;
+}
+
+/* A row's own action (DataTableRow.action): at the row's end, as wide as its button, above the stretched open button. */
+.ui-data-table .ui-data-action {
+  width: 1px;
+  white-space: nowrap;
+  text-align: end;
+}
+
+/* A fixed row (DataTableRow.fixed) keeps the handle's room on phones, so its title lines up with the others. */
+.ui-data-handle-room {
+  display: inline-block;
+  flex: none;
+  width: 40px;
+}
+
+.ui-data-list-row > .ui-data-list-action {
+  flex: none;
+  margin-inline-end: 4px;
 }

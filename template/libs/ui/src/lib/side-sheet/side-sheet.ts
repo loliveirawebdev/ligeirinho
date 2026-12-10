@@ -7,6 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
  * A side sheet: a panel that slides in from the end of the screen over the page (full height, up to 440 px wide, the
  * whole width on phones) with a title, a close button and the content, for the details of a row without leaving the
  * list. The page owns whether it is open (`open`); Esc, the scrim and the close button ask to close (`closed`).
+ * `position="start"` brings it from the start instead, and `scrim` false leaves the rest of the page in sight and
+ * undimmed: an editor whose live preview stays beside the sheet.
  */
 @Component({
   selector: 'ui-side-sheet',
@@ -25,6 +27,10 @@ export class SideSheet {
   readonly supportingText = input('');
   /** The close button's name (*Fechar*). */
   readonly closeLabel = input.required<string>();
+  /** Which edge it comes from. */
+  readonly position = input<'end' | 'start'>('end');
+  /** Dim the page behind it; without, the page stays in sight (a live preview beside the sheet). */
+  readonly scrim = input(true);
 
   readonly closed = output();
 
@@ -53,13 +59,15 @@ export class SideSheet {
   }
 
   private show(): void {
+    const start = this.position() === 'start';
     const ref = this.dialog.open(this.sheet(), {
-      position: { right: '0', top: '0' },
+      position: start ? { left: '0', top: '0' } : { right: '0', top: '0' },
+      hasBackdrop: this.scrim(),
       height: '100dvh',
       width: 'min(100vw, 440px)',
       maxWidth: '100vw',
       maxHeight: '100dvh',
-      panelClass: 'ui-side-sheet-panel',
+      panelClass: start ? ['ui-side-sheet-panel', 'ui-side-sheet-start'] : 'ui-side-sheet-panel',
       autoFocus: 'dialog',
     });
     this.ref = ref;

@@ -48,6 +48,19 @@ export interface DataTableRow {
   readonly cells: Readonly<Record<string, string>>;
   /** The row's accessible action: *Open Ana Souza*. It contains the cell that names the row, so what is seen is heard. */
   readonly openLabel: string;
+  /** A button at the row's end, one thing to do with it other than opening it (*Mark as entry*): `rowAction` says which row. */
+  readonly action?: DataTableRowAction;
+  /** With `reorder`: the row keeps its place (no handle) and no other row moves past it. */
+  readonly fixed?: boolean;
+}
+
+/** A row's own action: its words (a text button on wide screens), and its icon (an icon button on phones). */
+export interface DataTableRowAction {
+  /** Read by screen readers too, so it names the row: *Mark Quiz as entry page*. */
+  readonly label: string;
+  /** Seen on wide screens; `label` when not set. */
+  readonly shortLabel?: string;
+  readonly icon: string;
 }
 
 /** The paginator's words, from the screen's copy (rules/copy.md). */
@@ -149,6 +162,8 @@ const LOAD_AHEAD = '0px 0px 320px 0px';
 /** The columns the table adds before the page's own: the drag handle, then the checkbox. */
 const MOVE_COLUMN = 'ui-move';
 const SELECT_COLUMN = 'ui-select';
+/** After the page's columns: each row's own action, when any row has one. */
+const ACTION_COLUMN = 'ui-action';
 
 /** Wide enough for a table; under it, the rows become a list (a title, then each other column a line under it). */
 const TABLE_MIN_WIDTH = 600;
@@ -158,7 +173,7 @@ const TABLE_MIN_WIDTH = 600;
  * view-model formats every cell; the page decides what opening a row means and loads the rows: all at once, a page
  * at a time (`paging` kind `pages`, a paginator under the rows), more on request (kind `more`, a *Show more* bar) or
  * more as the user scrolls (kind `infinite`). Rows can be picked for bulk actions (`selection`) or put in order by
- * hand (`reorder`).
+ * hand (`reorder`), and each can carry one action of its own (`DataTableRow.action`).
  */
 @Component({
   selector: 'ui-data-table',
@@ -219,6 +234,8 @@ export class DataTable {
   readonly selectionChange = output<readonly string[]>();
   /** The user moved a row (reorder): pass the rows in their new order. */
   readonly rowMoved = output<DataTableMove>();
+  /** The user pressed a row's own action (`DataTableRow.action`): the row's id. */
+  readonly rowAction = output<string>();
 
   /** Measured on the table itself, so it is a list wherever it is narrow: a phone, a side panel, a mobile-only app. */
   protected readonly isWide = hostIsAtLeast(TABLE_MIN_WIDTH);
@@ -226,7 +243,9 @@ export class DataTable {
     ...(this.reorder() ? [MOVE_COLUMN] : []),
     ...(this.selection() ? [SELECT_COLUMN] : []),
     ...this.columns().map((column) => column.key),
+    ...(this.hasActions() ? [ACTION_COLUMN] : []),
   ]);
+  protected readonly hasActions = computed(() => this.rows().some((row) => row.action !== undefined));
   protected readonly titleKey = computed(() => {
     const chosen = this.titleColumn();
     const keys = this.columns().map((column) => column.key);
@@ -351,11 +370,17 @@ export class DataTable {
 
   private move(fromIndex: number, toIndex: number): boolean {
     const row = this.rows()[fromIndex];
-    if (!row || toIndex === fromIndex || toIndex < 0 || toIndex >= this.rows().length) {
+    if (!row || toIndex === fromIndex || toIndex < 0 || toIndex >= this.rows().length || !this.canMove(row, fromIndex, toIndex)) {
       return false;
     }
     this.rowMoved.emit({ id: row.id, fromIndex, toIndex });
     return true;
+  }
+
+  /** A fixed row stays, and no row passes over one. */
+  private canMove(row: DataTableRow, fromIndex: number, toIndex: number): boolean {
+    const [low, high] = fromIndex < toIndex ? [fromIndex, toIndex] : [toIndex, fromIndex];
+    return !row.fixed && !this.rows().slice(low, high + 1).some((other) => other.fixed);
   }
 
   /** Rows are kept by id, so a moved or reloaded row is the same row on screen. */

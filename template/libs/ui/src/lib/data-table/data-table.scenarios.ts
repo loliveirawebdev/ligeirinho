@@ -220,6 +220,17 @@ export const dataTableScenarios = defineScenarios({
     selectable: { label: 'Members', columns: MEMBER_COLUMNS, rows: MANY_MEMBER_ROWS, paging: 'pages', selected: ['m-2', 'm-4'] },
     /** Rows put in order by hand: drag a handle, or focus it and use the arrow keys. */
     reorderable: { label: 'Members', columns: MEMBER_COLUMNS, rows: SAMPLE_MEMBER_ROWS, reorderable: true },
+    /** The first row keeps its place (no handle, no row passes it); each other row has its own action at its end. */
+    rowActions: {
+      label: 'Members',
+      columns: MEMBER_COLUMNS,
+      reorderable: true,
+      rows: SAMPLE_MEMBER_ROWS.map((row, index) =>
+        index === 0
+          ? { ...row, fixed: true }
+          : { ...row, action: { label: `Make ${row.cells['name'] ?? ''} the owner`, shortLabel: 'Make owner', icon: 'star' } },
+      ),
+    },
     /** 48 members, 12 at a time: the *Show more* bar under the last row loads the next ones. */
     showMore: { label: 'Members', columns: MEMBER_COLUMNS, rows: MANY_MEMBER_ROWS, paging: 'more' },
     /** The bar while the next rows load, held still. */
