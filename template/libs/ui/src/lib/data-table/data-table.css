@@ -164,14 +164,62 @@ ui-data-table {
   color: var(--mat-sys-on-surface-variant);
 }
 
+/* The page's own add button, as a last row: like Show more, under the rows and across the table. */
+.ui-data-add:empty {
+  display: none;
+}
+
+.ui-data-add.ui-data-bleed {
+  width: calc(100% + 2 * var(--ui-page-inset));
+  margin-inline: calc(-1 * var(--ui-page-inset));
+}
+
+.ui-data-add > [uiDataTableAdd] {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: var(--ui-data-divider);
+  cursor: pointer;
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+  letter-spacing: var(--mat-sys-label-large-tracking);
+}
+
+.ui-data-add > [uiDataTableAdd]:hover {
+  background: color-mix(in srgb, var(--mat-sys-primary) 6%, transparent);
+}
+
+.ui-data-add > [uiDataTableAdd]:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: -2px;
+}
+
+.ui-data-add > [uiDataTableAdd] mat-icon,
+.ui-data-more-label mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+/* A row's marker (the entry page's star) before its title, in the brand's color. */
+.ui-data-marker {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 6px;
+  font-size: 18px;
+  vertical-align: -3px;
+  color: var(--mat-sys-primary);
+}
+
 .ui-data-more-label {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.ui-data-more-label mat-icon {
-  width: 20px;
-  height: 20px;
-  font-size: 20px;
-}

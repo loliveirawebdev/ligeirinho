@@ -33,6 +33,8 @@ interface DataTablePreviewModel {
   readonly selected?: readonly string[];
   /** Rows put in order by hand, with a handle on each. */
   readonly reorderable?: boolean;
+  /** A last row to add one more, with these words. */
+  readonly addLabel?: string;
 }
 
 const SELECTION_TEXT: DataTableSelectionText = {
@@ -88,6 +90,9 @@ const LOAD_TIME_MS = 900;
         (selectionChange)="selected.set($event)"
         (rowMoved)="moveRow($event)"
       >
+        @if (model().addLabel; as addLabel) {
+          <button uiDataTableAdd type="button"><mat-icon aria-hidden="true">add</mat-icon>{{ addLabel }}</button>
+        }
         @for (action of bulkActions; track action.label) {
           <button uiBulkActions matButton type="button"><mat-icon aria-hidden="true">{{ action.icon }}</mat-icon>{{ action.label }}</button>
         }
@@ -227,9 +232,10 @@ export const dataTableScenarios = defineScenarios({
       reorderable: true,
       rows: SAMPLE_MEMBER_ROWS.map((row, index) =>
         index === 0
-          ? { ...row, fixed: true }
+          ? { ...row, fixed: true, marker: { icon: 'star', label: 'Owner' } }
           : { ...row, action: { label: `Make ${row.cells['name'] ?? ''} the owner`, shortLabel: 'Make owner', icon: 'star' } },
       ),
+      addLabel: 'Add member',
     },
     /** 48 members, 12 at a time: the *Show more* bar under the last row loads the next ones. */
     showMore: { label: 'Members', columns: MEMBER_COLUMNS, rows: MANY_MEMBER_ROWS, paging: 'more' },

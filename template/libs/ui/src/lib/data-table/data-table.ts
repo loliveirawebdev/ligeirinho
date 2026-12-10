@@ -52,6 +52,15 @@ export interface DataTableRow {
   readonly action?: DataTableRowAction;
   /** With `reorder`: the row keeps its place (no handle) and no other row moves past it. */
   readonly fixed?: boolean;
+  /** An icon before the row's title that sets it apart (the entry page's star); its label is heard with the row. */
+  readonly marker?: DataTableRowMarker;
+}
+
+/** What sets a row apart from the others: an icon seen before its title, and words heard in its place. */
+export interface DataTableRowMarker {
+  readonly icon: string;
+  /** *Entry page*. */
+  readonly label: string;
 }
 
 /** A row's own action: its words (a text button on wide screens), and its icon (an icon button on phones). */
@@ -320,6 +329,11 @@ export class DataTable {
 
   protected isSelected(row: DataTableRow): boolean {
     return this.selectedIds().has(row.id);
+  }
+
+  /** The row's open label, with its marker's words when it has one: *Open Quiz, entry page*. */
+  protected openLabelOf(row: DataTableRow): string | undefined {
+    return row.marker === undefined || row.openLabel === undefined ? row.openLabel : `${row.openLabel}, ${row.marker.label}`;
   }
 
   protected title(row: DataTableRow): string {
